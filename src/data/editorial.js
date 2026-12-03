@@ -1,0 +1,88 @@
+import { photos } from './media';
+
+export const story = [
+  'Quatorze anos depois de transformar o Divino em palco de uma das histórias mais marcantes da televisão brasileira, muita coisa mudou.',
+  'Tufão construiu seu império, Nina e Jorginho tentaram reconstruir suas vidas e Carminha parece ter encontrado um novo caminho.',
+  'Agora, uma mulher aparentemente transformada está de volta. Admirada pelo seu trabalho social e recebida por parte da antiga família, Carminha tenta recuperar o que perdeu.',
+  'Mas, para quem conhece seu passado, uma pergunta continua sem resposta: será que ela realmente mudou?',
+  'O retorno de Carminha promete mexer com antigas feridas, despertar novas disputas e colocar à prova os limites do perdão.',
+];
+
+export const nuclei = [
+  {
+    id: 'divino', name: 'O Divino', title: 'O Divino continua sendo o Divino.', image: photos.jorginho,
+    cast: ['salome', 'renan', 'jade'],
+    copy: [
+      'O cotidiano do subúrbio carioca volta a ser o cenário de encontros, fofocas, romances, rivalidades e disputas.',
+      'Entre velhos conhecidos e novos moradores, o bairro ganha novas histórias sem perder sua essência.',
+    ],
+  },
+  {
+    id: 'familia', name: 'A família de Tufão', title: 'Algumas feridas nunca cicatrizam.', image: null,
+    cast: ['tufao', 'muricy', 'agatha'],
+    copy: [
+      'Tufão construiu uma vida ainda mais bem-sucedida, mas a chegada de Carminha ameaça a tranquilidade da família.',
+      'Enquanto Muricy acredita na transformação da antiga nora, os demais integrantes não escondem suas desconfianças.',
+    ],
+  },
+  {
+    id: 'carminha', name: 'Carminha', title: 'Uma nova mulher. O mesmo passado?', image: photos.carminha,
+    cast: ['carminha', 'renan', 'agatha'],
+    copy: [
+      'Depois de cumprir pena pela morte de Max, Carminha retorna com uma imagem completamente diferente.',
+      'À frente da ONG Mãe Lucinda, ela conquista reconhecimento público e começa a se reaproximar da família de Tufão.',
+      'Mas existe uma dúvida: sua transformação é verdadeira ou faz parte de um novo plano?',
+    ],
+  },
+  {
+    id: 'casal', name: 'Nina e Jorginho', title: 'Nem todo recomeço é fácil.', image: photos.casal,
+    cast: ['nina', 'jorginho'],
+    copy: [
+      'Depois de construírem uma família no Catar, Nina e Jorginho enfrentam uma perda devastadora.',
+      'A morte do único filho provoca uma crise no casamento, enquanto Nina abandona a carreira e se fecha emocionalmente.',
+      'A notícia da reaproximação de Carminha com a família de Tufão faz Nina querer voltar ao Brasil.',
+      'O retorno ao Divino pode representar uma nova chance, mas também traz de volta os fantasmas do passado.',
+    ],
+  },
+];
+
+export const gallery = [
+  { image: photos.encontro, title: 'Nina e Carminha', actors: 'Débora Falabella e Adriana Esteves' },
+  { image: photos.jorginho, title: 'Jorginho', actors: 'Cauã Reymond' },
+  { image: photos.carminha, title: 'Carminha', actors: 'Adriana Esteves' },
+  { image: photos.nina, title: 'Nina', actors: 'Débora Falabella' },
+  { image: photos.casal, title: 'Nina e Jorginho', actors: 'Débora Falabella e Cauã Reymond' },
+];
+
+export const videos = [
+  { title: 'Teasers', image: photos.encontro, src: null, url: null },
+  { title: 'Personagens', image: photos.carminha, src: null, url: null },
+  { title: 'Bastidores', image: photos.jorginho, src: null, url: null },
+  { title: 'Depoimentos do elenco', image: photos.nina, src: null, url: null },
+  { title: 'Chamadas para a estreia', image: photos.casal, src: null, url: null },
+];
+
+export const testimonials = [
+  {
+    name: 'João Emanuel Carneiro', role: 'Autor', image: null,
+    quote: 'A trama gira em torno de Carminha, que reaparece anos depois com um discurso de redenção, admirada por todos e tratada como exemplo de superação.',
+    summary: 'O autor explica que a história permite reencontrar personagens conhecidos, descobrir novos rostos e acompanhar o que aconteceu com cada um deles ao longo dos anos.',
+  },
+  {
+    name: 'Ricardo Waddington', role: 'Direção artística', image: null,
+    quote: "'Avenida Brasil 2' é uma continuação e mantém a marca que sempre definiu a obra: velocidade de trama, acontecimento a cada capítulo, uma história que não para de andar.",
+    summary: 'A continuação mantém o ritmo característico da obra original, agora explorando novos conflitos e dinâmicas provocadas pela chegada de novos personagens ao Divino.',
+  },
+];
+
+export const credits = [
+  ['Produção', 'Estúdios Globo'],
+  ['Criação e texto', 'João Emanuel Carneiro'],
+  ['Colaboração', 'Marcia Prates, Eliane Garcia, Marta Rangel, Paula Amaral e Vicent Villari'],
+  ['Direção artística', 'Ricardo Waddington'],
+  ['Direção geral', 'Henrique Sauer'],
+  ['Direção', 'André Barros, Isabella Teixeira, Mayara Aguiar e Ricardo França'],
+  ['Produção', 'Gustavo Rebelo e Bruna Ferreira'],
+  ['Produção executiva', 'Lucas Zardo'],
+  ['Direção de gênero', 'José Luiz Villamarim'],
+];

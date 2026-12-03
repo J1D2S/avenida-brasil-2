@@ -1,0 +1,29 @@
+export function mediaUrl(path) {
+  if (!path || /^(https?:|blob:)/i.test(path)) return path;
+  return import.meta.env.BASE_URL + path.replace(/^\//, '');
+}
+
+const photo = (name, alt, widths, position = 'center 32%') => ({
+  src: 'images/editorial/' + name + '.jpg',
+  small: 'images/editorial/' + name + '-700.jpg',
+  widths,
+  alt,
+  position,
+});
+
+export const photos = {
+  encontro: photo('av1', 'Nina e Carminha no Divino Futebol Clube', [466, 966]),
+  carminha: photo('av2', 'Carminha com a camiseta da ONG Mãe Lucinda', [466, 966], 'center 23%'),
+  jorginho: photo('av3', 'Jorginho entre os troféus do Divino Futebol Clube', [700, 1450], 'center 26%'),
+  nina: photo('av4', 'Nina no Divino Futebol Clube, com vestido verde', [466, 966]),
+  casal: photo('av5', 'Jorginho e Nina no Divino Futebol Clube', [500, 1035], 'center 25%'),
+};
+
+export const release = {
+  logo: null,
+  teaser: null,
+  globoplay: null,
+  month: 'Janeiro de 2027',
+  time: 'A confirmar',
+  confirmed: false,
+};
