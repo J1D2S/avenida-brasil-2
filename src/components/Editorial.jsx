@@ -1,4 +1,4 @@
-import { ArrowUp, Minus } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { credits, nuclei, story, testimonials } from '../data/editorial';
 import { characters } from '../data/characters';
 import { photos } from '../data/media';
@@ -7,7 +7,6 @@ import { Photo, Wordmark } from './Media';
 export function Story() {
   return <section id="trama" className="story section-shell" aria-labelledby="story-title">
     <div className="section-heading" data-reveal>
-      <p className="eyebrow"><Minus size={22} /> A trama</p>
       <h2 id="story-title">O passado está <em>de volta.</em></h2>
     </div>
     <div className="story-grid">
@@ -27,7 +26,6 @@ export function Story() {
 export function Characters() {
   return <section id="personagens" className="nuclei section-shell" aria-labelledby="characters-title">
     <div className="section-heading" data-reveal>
-      <p className="eyebrow"><Minus size={22} /> Personagens</p>
       <h2 id="characters-title">Os núcleos <em>da novela.</em></h2>
     </div>
     {nuclei.map((nucleus) => <article className={'nucleus nucleus-' + nucleus.id} key={nucleus.id}>
@@ -47,7 +45,6 @@ export function Characters() {
 export function Testimonials() {
   return <section className="testimonials section-shell" aria-labelledby="testimonials-title">
     <div className="section-heading" data-reveal>
-      <p className="eyebrow"><Minus size={22} /> Autor e direção</p>
       <h2 id="testimonials-title">Uma história que <em>nunca terminou.</em></h2>
     </div>
     <div className="quotes">

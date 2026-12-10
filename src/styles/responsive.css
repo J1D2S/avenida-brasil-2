@@ -48,3 +48,15 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+@media (max-width: 600px) {
+  .premiere { min-height: 0; }
+  .premiere-countdown {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-block: 10px 22px;
+    background-position: center;
+    background: radial-gradient(ellipse at 50% 35%, #e2883f38, transparent 58%);
+  }
+  .countdown-clock dd { font-size: clamp(2.6rem, 12vw, 4.65rem); }
+}

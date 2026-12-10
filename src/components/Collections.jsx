@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize, Minus, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize, Play } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { characters } from '../data/characters';
 import { gallery, videos } from '../data/editorial';
@@ -10,7 +10,6 @@ import 'swiper/css';
 export function Gallery({ onSelect }) {
   return <section id="galeria" className="gallery section-shell" aria-labelledby="gallery-title">
     <div className="section-heading" data-reveal>
-      <p className="eyebrow"><Minus size={22} /> Galeria</p>
       <h2 id="gallery-title">O Divino está <em>de volta.</em></h2>
     </div>
     <div className="gallery-grid">
@@ -64,7 +63,7 @@ export function VideoCarousel() {
 
   return <section id="videos" className="videos section-shell" ref={ref} aria-labelledby="videos-title">
     <div className="section-heading heading-with-controls" data-reveal>
-      <div><p className="eyebrow"><Minus size={22} /> Vídeos</p><h2 id="videos-title">Novidades direto <em>do Divino.</em></h2></div>
+      <div><h2 id="videos-title">Novidades direto <em>do Divino.</em></h2></div>
       <div className="carousel-controls">
         <button className="icon-button" aria-label="Vídeos anteriores" disabled={edges.start} onClick={() => swiper.current.slidePrev()}><ChevronLeft /></button>
         <button className="icon-button" aria-label="Próximos vídeos" disabled={edges.end} onClick={() => swiper.current.slideNext()}><ChevronRight /></button>
@@ -98,7 +97,6 @@ function Comparison({ character }) {
 export function BeforeAfter() {
   return <section className="before-after section-shell" aria-labelledby="comparison-title">
     <div className="section-heading" data-reveal>
-      <p className="eyebrow"><Minus size={22} /> 2012 / 2027</p>
       <h2 id="comparison-title">14 anos depois. <em>O que mudou?</em></h2>
       <p>Arraste o controle para comparar as duas épocas.</p>
     </div>

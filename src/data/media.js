@@ -23,7 +23,8 @@ export const release = {
   logo: null,
   teaser: null,
   globoplay: null,
-  month: 'Janeiro de 2027',
-  time: 'A confirmar',
-  confirmed: false,
+  month: '25 de janeiro de 2027',
+  time: '21h (Brasília)',
+  startsAt: '2027-01-25T21:00:00-03:00',
+  confirmed: true,
 };

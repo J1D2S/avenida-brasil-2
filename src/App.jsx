@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Header, Hero, PremiereCTA } from './components/Opening';
 import { Story, Characters, Testimonials, Footer } from './components/Editorial';
+import { StoryPoll } from './components/StoryPoll';
 import { BeforeAfter, Gallery, VideoCarousel } from './components/Collections';
 import { Lightbox, TeaserModal } from './components/Dialog';
 
@@ -36,6 +37,7 @@ export default function App() {
     <main id="conteudo">
       <Hero onTeaser={() => setTeaser(true)} />
       <Story />
+      <StoryPoll />
       <Characters />
       <Gallery onSelect={setGalleryIndex} />
       <VideoCarousel />

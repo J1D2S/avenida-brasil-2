@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Menu, Play, X } from 'lucide-react';
 import { photos, release } from '../data/media';
 import { Photo, Wordmark } from './Media';
+import { PremiereCountdown } from './PremiereCountdown';
 
 const links = [
   ['trama', 'A trama'], ['personagens', 'Personagens'], ['galeria', 'Galeria'], ['videos', 'Vídeos'],
@@ -68,15 +69,16 @@ export function PremiereCTA() {
     <div className="premiere-content" data-reveal>
       <Wordmark />
       <h2 id="premiere-title">O Divino está esperando por você.</h2>
-      <p>Uma nova história está prestes a começar.</p>
-      <p>Reviva as emoções, reencontre personagens inesquecíveis e descubra o que o passado ainda reserva.</p>
-      <dl className="premiere-date">
-        <div><dt>{release.confirmed ? 'Estreia' : 'Previsão de estreia'}</dt><dd>{release.month}</dd></div>
-        <div><dt>Horário</dt><dd>{release.time}</dd></div>
-      </dl>
-      {release.globoplay
-        ? <a className="button" href={release.globoplay}>Assista no Globoplay <ArrowUpRight size={17} /></a>
-        : <><button className="button" disabled>Assista no Globoplay <ArrowUpRight size={17} /></button><small>Link oficial a confirmar</small></>}
+      <PremiereCountdown startsAt={release.startsAt} />
+      <div className="premiere-details">
+        <p className="premiere-date">
+          {release.confirmed ? 'Estreia em ' : 'Previsão de estreia em '}
+          <time dateTime={release.startsAt || undefined}>{release.month} · {release.time}</time>
+        </p>
+        {release.globoplay
+          ? <a className="button" href={release.globoplay}>Assista no Globoplay <ArrowUpRight size={15} /></a>
+          : <><button className="button" disabled>Assista no Globoplay <ArrowUpRight size={15} /></button><small>Link oficial a confirmar</small></>}
+      </div>
     </div>
   </section>;
 }
