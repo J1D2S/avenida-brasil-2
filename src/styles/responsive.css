@@ -21,7 +21,7 @@
   .hero .eyebrow { margin-bottom: 12px; }
   .hero h1 { font-size: clamp(2.9rem, 13.2vw, 6.3rem); }
   .hero-line { margin: 15px 0 21px; }
-  .story-grid, .nucleus, .quotes { grid-template-columns: minmax(0, 1fr); }
+  .nucleus, .quotes { grid-template-columns: minmax(0, 1fr); }
   .timeline { grid-template-columns: 1fr; }
   .timeline li { border: 0; border-left: 1px solid #873c2469; padding: 0 0 27px 18px; }
   .timeline li:last-child { padding-bottom: 0; }

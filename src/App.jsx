@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Header, Hero, PremiereCTA } from './components/Opening';
 import { Story, Characters, Testimonials, Footer } from './components/Editorial';
 import { StoryPoll } from './components/StoryPoll';
+import { DivinoNews } from './components/DivinoNews';
+import { TufaoFamily } from './components/TufaoFamily';
 import { BeforeAfter, Gallery, VideoCarousel } from './components/Collections';
 import { Lightbox, TeaserModal } from './components/Dialog';
 
@@ -25,6 +27,13 @@ export default function App() {
         gsap.from(element, { opacity: 0, y: 24, duration: 0.65, ease: 'power2.out',
           scrollTrigger: { trigger: element, start: 'top 94%', once: true } });
       });
+      select('[data-story-fade]').forEach((element) => {
+        gsap.timeline({
+          scrollTrigger: { trigger: element, start: 'top 100%', end: 'bottom top', scrub: true },
+        })
+          .fromTo(element, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.16, ease: 'none' })
+          .to(element, { opacity: 0, y: -12, duration: 0.13, ease: 'none' }, 0.87);
+      });
       gsap.to(select('.hero-portraits'), { yPercent: 8, ease: 'none',
         scrollTrigger: { trigger: select('.hero')[0], start: 'top top', end: 'bottom top', scrub: true } });
     }, root);
@@ -38,6 +47,8 @@ export default function App() {
       <Hero onTeaser={() => setTeaser(true)} />
       <Story />
       <StoryPoll />
+      <TufaoFamily />
+      <DivinoNews />
       <Characters />
       <Gallery onSelect={setGalleryIndex} />
       <VideoCarousel />

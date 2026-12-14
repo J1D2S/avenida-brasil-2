@@ -1,12 +1,23 @@
 import { photos } from './media';
 
-export const story = [
-  'Quatorze anos depois de transformar o Divino em palco de uma das histórias mais marcantes da televisão brasileira, muita coisa mudou.',
-  'Tufão construiu seu império, Nina e Jorginho tentaram reconstruir suas vidas e Carminha parece ter encontrado um novo caminho.',
-  'Agora, uma mulher aparentemente transformada está de volta. Admirada pelo seu trabalho social e recebida por parte da antiga família, Carminha tenta recuperar o que perdeu.',
-  'Mas, para quem conhece seu passado, uma pergunta continua sem resposta: será que ela realmente mudou?',
-  'O retorno de Carminha promete mexer com antigas feridas, despertar novas disputas e colocar à prova os limites do perdão.',
-];
+export const story = {
+  lead: 'Quatorze anos depois dos acontecimentos que abalaram o Divino, no subúrbio carioca, Carminha (Adriana Esteves) volta com fama de mulher redimida.',
+  opening: [
+    'Depois de cumprir pena pela morte de Max (Marcello Novaes), Carminha transformou a casa de Mãe Lucinda (Vera Holtz) em uma ONG. A instituição acolhe pessoas que ficaram desamparadas com o fechamento do antigo lixão.',
+    'Longe do Divino, Carmen Lúcia Araújo conquistou o respeito da comunidade e virou exemplo de superação na imprensa. Quando vê na televisão uma homenagem ao trabalho da ex-nora, Muricy (Eliane Giardini) passa a defendê-la diante de uma família que ainda desconfia dela.',
+  ],
+  quote: 'A Carminha volta como presidente da ONG Mãe Lucinda e começa a se reaproximar da família do Tufão.',
+  threads: [
+    {
+      title: 'Um convite para voltar',
+      text: 'A defesa de Muricy logo vira convite. Ao perceber a falta que Carminha faz a Ágatha (Karol Lannes), ela chama a ex-nora para o almoço de aniversário da neta, na casa de Tufão (Murilo Benício). Carminha sabe que Jorginho não estará lá. O convite é a oportunidade de se aproximar da filha no início da vida adulta.',
+    },
+    {
+      title: 'Do outro lado do oceano',
+      text: 'Nina (Débora Falabella) e Jorginho (Cauã Reymond) tentam reconstruir a vida longe do Divino. Mesmo a um oceano de distância, a notícia da volta de Carminha abala Nina, que ainda carrega as marcas da infância e dos anos que dedicou à vingança contra a ex-madrasta.',
+    },
+  ],
+};
 
 export const nuclei = [
   {
