@@ -1,3 +1,13 @@
+@media (min-width: 721px) and (max-aspect-ratio: 1/1) {
+  .hero-house { top: 70px; height: 78vw; mask-image: linear-gradient(black 55%, transparent); }
+  .hero-cast { top: 16%; width: 136vw; }
+}
+
+@media (min-width: 721px) and (max-height: 800px) {
+  .hero h1 img { height: 24svh; min-height: 165px; }
+  .hero h1 { font-size: min(12.1vw, 19svh); }
+}
+
 @media (max-width: 900px) {
   :root { --gutter: 5vw; }
   .nucleus-familia, .nucleus-carminha { margin-inline: 0; }
@@ -13,17 +23,20 @@
   .site-header nav a { min-height: 46px; display: flex; align-items: center; padding: 6px 10px; }
   .site-header nav .header-cta { justify-content: space-between; margin-top: 6px; }
   .hero { min-height: max(625px, 100svh); }
-  .hero-portraits { inset: 62px 0 auto; height: 72%; grid-template-columns: 1fr 1fr 1fr; }
-  .hero-panel img { object-position: 51% 25% !important; }
-  .hero-panel:first-child img { object-position: 54% 25% !important; }
-  .hero-shade { background: linear-gradient(180deg, #17131143, transparent 24%, #18131020 37%, #171311c9 62%, #171311 78%); }
-  .hero-content { padding: 235px 0 95px; }
-  .hero .eyebrow { margin-bottom: 12px; }
+  .hero-house { top: 60px; height: min(77vw, 50%); mask-image: linear-gradient(black 60%, transparent); }
+  .hero-cast { top: clamp(98px, calc(40svh - 152px), 48vw); width: min(155vw, 110svh); }
+  .hero-cast { mask-image: linear-gradient(black 43%, transparent 82%); }
+  .hero-shade { background: linear-gradient(#100d0c66, transparent 25% 42%, #171311e6 66%, var(--ink) 79%); }
+  .site-header img.wordmark { height: 52px; }
+  .hero-content { padding: 235px 0 82px; }
+  .hero h1 img { height: clamp(142px, 26svh, 265px); }
+  .hero-shade::after { width: 115%; left: -7.5%; top: 60%; }
+  .hero .eyebrow { margin-bottom: 3px; }
   .hero h1 { font-size: clamp(2.9rem, 13.2vw, 6.3rem); }
-  .hero-line { margin: 15px 0 21px; }
+  .hero-line { margin: 5px 0 15px; }
   .nucleus, .quotes { grid-template-columns: minmax(0, 1fr); }
   .timeline { grid-template-columns: 1fr; }
-  .timeline li { border: 0; border-left: 1px solid #873c2469; padding: 0 0 27px 18px; }
+  .timeline li { border: 0; border-left: 1px solid var(--line); padding: 0 0 27px 18px; }
   .timeline li:last-child { padding-bottom: 0; }
   .timeline li::before { top: 8px; left: -5px; }
   .nucleus .nucleus-image { order: 0; }
@@ -50,7 +63,7 @@
 }
 
 @media (max-width: 600px) {
-  .premiere { min-height: 0; }
+  .premiere { min-height: 0; background-position: center 45px; }
   .premiere-countdown {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;

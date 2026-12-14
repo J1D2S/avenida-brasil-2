@@ -14,8 +14,8 @@ export function Story() {
       <li><time dateTime="2027">2027</time><span>O retorno ao Divino.</span></li>
     </ol>
     <div className="story-copy">
-      <p className="story-lead" data-story-fade>{story.lead}</p>
-      <div className="story-lucinda-box" data-story-fade>
+      <div className="story-lucinda-box" data-reveal>
+        <p className="story-lead">{story.lead}</p>
         <div className="story-lucinda-copy">
           {story.opening.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>

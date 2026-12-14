@@ -21,7 +21,7 @@ export default function App() {
     motion.add('(prefers-reduced-motion: no-preference)', () => {
       const select = gsap.utils.selector(root);
       gsap.timeline()
-        .from(select('.hero-panel img'), { scale: 1.09, duration: 2, stagger: 0.11, ease: 'power2.out' })
+        .from(select('.hero-house'), { scale: 1.06, duration: 2, ease: 'power2.out' })
         .from(select('.hero-motion'), { opacity: 0, y: 19, duration: 0.7, stagger: 0.14, ease: 'power2.out' }, 0.18);
       select('[data-reveal]').forEach((element) => {
         gsap.from(element, { opacity: 0, y: 24, duration: 0.65, ease: 'power2.out',
@@ -34,7 +34,7 @@ export default function App() {
           .fromTo(element, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.16, ease: 'none' })
           .to(element, { opacity: 0, y: -12, duration: 0.13, ease: 'none' }, 0.87);
       });
-      gsap.to(select('.hero-portraits'), { yPercent: 8, ease: 'none',
+      gsap.to(select('.hero-art'), { yPercent: 8, ease: 'none',
         scrollTrigger: { trigger: select('.hero')[0], start: 'top top', end: 'bottom top', scrub: true } });
     }, root);
     return () => motion.revert();

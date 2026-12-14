@@ -47,10 +47,9 @@ export function Header() {
 
 export function Hero({ onTeaser }) {
   return <section className="hero" id="inicio" aria-labelledby="hero-title">
-    <div className="hero-portraits">
-      {[photos.nina, photos.carminha, photos.jorginho].map((photo) => (
-        <div className="hero-panel" key={photo.src}><Photo photo={photo} eager sizes="(max-width: 600px) 40vw, 34vw" /></div>
-      ))}
+    <div className="hero-art">
+      <Photo photo={photos.mansao} className="hero-house" eager />
+      <Photo photo={photos.elenco} className="hero-cast" eager sizes="(max-width: 720px) 155vw, 100vw" />
     </div>
     <div className="hero-shade" />
     <div className="hero-content">

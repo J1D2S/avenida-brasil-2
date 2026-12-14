@@ -12,6 +12,14 @@ const photo = (name, alt, widths, position = 'center 32%') => ({
 });
 
 export const photos = {
+  mansao: {
+    src: 'images/header/mansao-1672.webp', small: 'images/header/mansao-960.webp',
+    widths: [960, 1672], alt: '',
+  },
+  elenco: {
+    src: 'images/header/elenco-2160.webp', small: 'images/header/elenco-960.webp',
+    widths: [960, 2160], alt: 'Carminha à frente de Jorginho e Nina, com a mansão ao fundo ao pôr do sol',
+  },
   encontro: photo('av1', 'Nina e Carminha no Divino Futebol Clube', [466, 966]),
   carminha: photo('av2', 'Carminha com a camiseta da ONG Mãe Lucinda', [466, 966], 'center 23%'),
   jorginho: photo('av3', 'Jorginho entre os troféus do Divino Futebol Clube', [700, 1450], 'center 26%'),
@@ -20,7 +28,7 @@ export const photos = {
 };
 
 export const release = {
-  logo: null,
+  logo: 'images/identidade/logo.webp',
   teaser: null,
   globoplay: null,
   month: '25 de janeiro de 2027',
