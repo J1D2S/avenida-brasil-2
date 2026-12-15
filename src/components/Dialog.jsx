@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { release } from '../data/media';
-import { Photo, Player } from './Media';
-import { gallery } from '../data/editorial';
+import { Player } from './Media';
 
-function Dialog({ children, onClose, className = '', label, onKeyDown }) {
+function Dialog({ children, onClose, label }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -20,7 +19,7 @@ function Dialog({ children, onClose, className = '', label, onKeyDown }) {
     };
   }, []);
 
-  return <dialog ref={ref} className={'dialog ' + className} aria-label={label} onKeyDown={onKeyDown}
+  return <dialog ref={ref} className="dialog" aria-label={label}
     onCancel={(event) => { event.preventDefault(); onClose(); }}
     onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="dialog-body">
@@ -33,25 +32,5 @@ function Dialog({ children, onClose, className = '', label, onKeyDown }) {
 export function TeaserModal({ onClose }) {
   return <Dialog label="Teaser oficial" onClose={onClose}>
     <Player src={release.teaser} label="Teaser oficial de Avenida Brasil 2" />
-  </Dialog>;
-}
-
-export function Lightbox({ index, onChange, onClose }) {
-  const item = gallery[index];
-  const shift = (step) => onChange((index + step + gallery.length) % gallery.length);
-  return <Dialog label="Galeria ampliada" onClose={onClose} className="lightbox" onKeyDown={(event) => {
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        event.preventDefault();
-        shift(event.key === 'ArrowLeft' ? -1 : 1);
-      }
-    }}>
-    <div className="lightbox-layout">
-      <button className="icon-button light-prev" aria-label="Foto anterior" onClick={() => shift(-1)}><ChevronLeft /></button>
-      <figure>
-        <Photo key={item.image.src} photo={item.image} eager sizes="(max-width: 720px) 95vw, 800px" />
-        <figcaption aria-live="polite"><strong>{item.title}</strong> <span>{item.actors}</span><small>{index + 1} / {gallery.length}</small></figcaption>
-      </figure>
-      <button className="icon-button light-next" aria-label="Próxima foto" onClick={() => shift(1)}><ChevronRight /></button>
-    </div>
   </Dialog>;
 }

@@ -1,8 +1,12 @@
-import { ArrowUp } from 'lucide-react';
+import { StoryCarousel } from './Collections';
+import { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
 import { credits, nuclei, story, testimonials } from '../data/editorial';
 import { characters } from '../data/characters';
 import { mediaUrl } from '../data/media';
-import { Photo, Wordmark } from './Media';
+import { Photo } from './Media';
 
 export function Story() {
   return <section id="trama" className="story section-shell" aria-labelledby="story-title">
@@ -27,35 +31,58 @@ export function Story() {
           <figcaption>Vera Holtz como Mãe Lucinda em Avenida Brasil (2012).</figcaption>
         </figure>
       </div>
-      <figure className="story-quote" data-story-fade>
+      <figure id="fala-carminha" className="story-quote" data-story-fade>
+        <img src={mediaUrl('images/editorial/carminha-ong.webp')} width="663" height="1350"
+          alt="Carminha de braços cruzados com a camiseta da ONG Mãe Lucinda" loading="lazy" />
         <blockquote>“{story.quote}”</blockquote>
         <figcaption>Adriana Esteves, intérprete de Carminha</figcaption>
       </figure>
-      {story.threads.map(({ title, text }) => <div className="story-thread" key={title} data-story-fade>
-        <h3>{title}</h3>
-        <p>{text}</p>
-      </div>)}
+      <StoryCarousel threads={story.threads} />
       <p className="story-question" data-story-fade>Carminha realmente mudou?</p>
     </div>
   </section>;
 }
 
 export function Characters() {
-  return <section id="personagens" className="nuclei section-shell" aria-labelledby="characters-title">
-    <div className="section-heading" data-reveal>
+  const swiper = useRef(null);
+  const [current, setCurrent] = useState(0);
+
+  function navigate(event) {
+    if (event.key === 'ArrowLeft') swiper.current.slidePrev();
+    if (event.key === 'ArrowRight') swiper.current.slideNext();
+  }
+
+  return <section id="personagens" className="nuclei section-shell" aria-labelledby="characters-title"
+    aria-roledescription="carrossel" onKeyDown={navigate}>
+    <div className="section-heading heading-with-controls" data-reveal>
       <h2 id="characters-title">Os núcleos <em>da novela.</em></h2>
+      <div className="carousel-controls">
+        <button type="button" className="icon-button" aria-label="Núcleo anterior" onClick={() => swiper.current.slidePrev()}><ChevronLeft /></button>
+        <span aria-live="polite" aria-atomic="true">
+          {current + 1} / {nuclei.length}
+          <span className="story-announcement"> — {nuclei[current].name}</span>
+        </span>
+        <button type="button" className="icon-button" aria-label="Próximo núcleo" onClick={() => swiper.current.slideNext()}><ChevronRight /></button>
+      </div>
     </div>
-    {nuclei.map((nucleus) => <article className={'nucleus nucleus-' + nucleus.id} key={nucleus.id}>
-      <div className="nucleus-image">
-        <Photo photo={nucleus.image} label="Fotografia da família de Tufão a confirmar" sizes="(max-width: 720px) 100vw, 48vw" />
-      </div>
-      <div className="nucleus-copy" data-reveal>
-        <p className="eyebrow">{nucleus.name}</p>
-        <h3>{nucleus.title}</h3>
-        {nucleus.copy.map((text) => <p key={text}>{text}</p>)}
-        <ul className="cast">{nucleus.cast.map((id) => <li key={id}><strong>{characters[id].name}</strong> <span>{characters[id].actor}</span></li>)}</ul>
-      </div>
-    </article>)}
+    <Swiper rewind autoHeight spaceBetween={24} onSwiper={(instance) => { swiper.current = instance; }}
+      onSlideChange={(instance) => setCurrent(instance.activeIndex)}>
+      {nuclei.map((nucleus, index) => (
+        <SwiperSlide key={nucleus.id} aria-hidden={current !== index}>
+          <article className={'nucleus nucleus-' + nucleus.id}>
+            <div className="nucleus-image">
+              <Photo photo={nucleus.image} sizes="(max-width: 820px) 100vw, 45vw" />
+            </div>
+            <div className="nucleus-copy">
+              <p className="eyebrow">{nucleus.name}</p>
+              <h3>{nucleus.title}</h3>
+              {nucleus.copy.map((text) => <p key={text}>{text}</p>)}
+              <ul className="cast">{nucleus.cast.map((id) => <li key={id}><strong>{characters[id].name}</strong> <span>{characters[id].actor}</span></li>)}</ul>
+            </div>
+          </article>
+        </SwiperSlide>
+      ))}
+    </Swiper>
   </section>;
 }
 
@@ -79,9 +106,14 @@ export function Testimonials() {
 
 export function Footer() {
   return <footer className="footer section-shell">
-    <div className="footer-head"><Wordmark /><a href="#inicio" className="icon-button" aria-label="Voltar ao topo"><ArrowUp /></a></div>
     <h2>Créditos</h2>
-    <dl>{credits.map(([title, names]) => <div key={names}><dt>{title}</dt><dd>{names}</dd></div>)}</dl>
-    <p className="footer-end">TV Globo</p>
+    <dl>
+      {credits.map(([title, names]) => (
+        <div key={title}>
+          <dt>{title}:</dt>
+          {names.map((name, index) => <dd key={index}>{name}</dd>)}
+        </div>
+      ))}
+    </dl>
   </footer>;
 }

@@ -12,6 +12,8 @@ const photo = (name, alt, widths, position = 'center 32%') => ({
 });
 
 export const photos = {
+  palco: { src: 'images/editorial/festa-palco.webp', alt: 'Silhuetas dançam no palco sob luzes azuis e rosas' },
+  pista: { src: 'images/editorial/festa-pista.webp', alt: 'Casal dança na pista lotada sob luzes alaranjadas' },
   mansao: {
     src: 'images/header/mansao-1672.webp', small: 'images/header/mansao-960.webp',
     widths: [960, 1672], alt: '',

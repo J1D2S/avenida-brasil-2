@@ -10,10 +10,12 @@ export const story = {
   threads: [
     {
       title: 'Um convite para voltar',
+      image: { src: 'images/editorial/mansao-fachada.jpg', alt: 'Fachada da mansão de Tufão' },
       text: 'A defesa de Muricy logo vira convite. Ao perceber a falta que Carminha faz a Ágatha (Karol Lannes), ela chama a ex-nora para o almoço de aniversário da neta, na casa de Tufão (Murilo Benício). Carminha sabe que Jorginho não estará lá. O convite é a oportunidade de se aproximar da filha no início da vida adulta.',
     },
     {
       title: 'Do outro lado do oceano',
+      image: { ...photos.casal, position: 'center 5%' },
       text: 'Nina (Débora Falabella) e Jorginho (Cauã Reymond) tentam reconstruir a vida longe do Divino. Mesmo a um oceano de distância, a notícia da volta de Carminha abala Nina, que ainda carrega as marcas da infância e dos anos que dedicou à vingança contra a ex-madrasta.',
     },
   ],
@@ -29,7 +31,8 @@ export const nuclei = [
     ],
   },
   {
-    id: 'familia', name: 'A família de Tufão', title: 'Algumas feridas nunca cicatrizam.', image: null,
+    id: 'familia', name: 'A família de Tufão', title: 'Algumas feridas nunca cicatrizam.',
+    image: { src: 'images/editorial/familia-tufao.jpg', alt: 'A família de Tufão reunida no Divino Futebol Clube' },
     cast: ['tufao', 'muricy', 'agatha'],
     copy: [
       'Tufão construiu uma vida ainda mais bem-sucedida, mas a chegada de Carminha ameaça a tranquilidade da família.',
@@ -37,7 +40,7 @@ export const nuclei = [
     ],
   },
   {
-    id: 'carminha', name: 'Carminha', title: 'Uma nova mulher. O mesmo passado?', image: photos.carminha,
+    id: 'carminha', name: 'Carminha', title: 'Uma nova mulher. O mesmo passado?', image: { ...photos.carminha, position: 'center 7%' },
     cast: ['carminha', 'renan', 'agatha'],
     copy: [
       'Depois de cumprir pena pela morte de Max, Carminha retorna com uma imagem completamente diferente.',
@@ -46,7 +49,7 @@ export const nuclei = [
     ],
   },
   {
-    id: 'casal', name: 'Nina e Jorginho', title: 'Nem todo recomeço é fácil.', image: photos.casal,
+    id: 'casal', name: 'Nina e Jorginho', title: 'Nem todo recomeço é fácil.', image: { ...photos.casal, position: 'center 5%' },
     cast: ['nina', 'jorginho'],
     copy: [
       'Depois de construírem uma família no Catar, Nina e Jorginho enfrentam uma perda devastadora.',
@@ -57,20 +60,23 @@ export const nuclei = [
   },
 ];
 
-export const gallery = [
-  { image: photos.encontro, title: 'Nina e Carminha', actors: 'Débora Falabella e Adriana Esteves' },
-  { image: photos.jorginho, title: 'Jorginho', actors: 'Cauã Reymond' },
-  { image: photos.carminha, title: 'Carminha', actors: 'Adriana Esteves' },
-  { image: photos.nina, title: 'Nina', actors: 'Débora Falabella' },
-  { image: photos.casal, title: 'Nina e Jorginho', actors: 'Débora Falabella e Cauã Reymond' },
-];
+const scenePhotos = [
+  ['10', 'Nina e Carminha se enfrentam na festa.'],
+  ['13', 'Carminha encurrala Nina à mesa.'],
+  ['16_a', 'Carminha agarra o braço da noiva.'],
+  ['16', 'A câmera registra a briga de perto.'],
+  ['17_a', 'Nina tenta se soltar de Carminha.'],
+  ['18_a', 'Nina e Jorginho se beijam em meio à briga.'],
+  ['19_a', 'Carminha arrasta Nina pela festa.'],
+  ['39', 'Mãe Lucinda aplaude os noivos.'],
+].map(([id, caption]) => ({ id, src: 'images/editorial/cena-marcante/' + id + '.webp', alt: caption, caption }));
 
-export const videos = [
-  { title: 'Teasers', image: photos.encontro, src: null, url: null },
-  { title: 'Personagens', image: photos.carminha, src: null, url: null },
-  { title: 'Bastidores', image: photos.jorginho, src: null, url: null },
-  { title: 'Depoimentos do elenco', image: photos.nina, src: null, url: null },
-  { title: 'Chamadas para a estreia', image: photos.casal, src: null, url: null },
+export const curiosities = [
+  { title: 'Cena Marcante', image: { ...scenePhotos.find(photo => photo.id === '19_a'), position: '43% center' }, gallery: scenePhotos },
+  { title: 'A ONG Mãe Lucinda', image: photos.carminha, text: story.opening[0] },
+  { title: 'Jorginho no Divino', image: photos.jorginho },
+  { title: 'A volta de Nina', image: photos.nina, text: 'A notícia da reaproximação de Carminha com a família de Tufão faz Nina querer voltar ao Brasil.' },
+  { title: 'Nina e Jorginho', image: photos.casal },
 ];
 
 export const testimonials = [
@@ -87,13 +93,11 @@ export const testimonials = [
 ];
 
 export const credits = [
-  ['Produção', 'Estúdios Globo'],
-  ['Criação e texto', 'João Emanuel Carneiro'],
-  ['Colaboração', 'Marcia Prates, Eliane Garcia, Marta Rangel, Paula Amaral e Vicent Villari'],
-  ['Direção artística', 'Ricardo Waddington'],
-  ['Direção geral', 'Henrique Sauer'],
-  ['Direção', 'André Barros, Isabella Teixeira, Mayara Aguiar e Ricardo França'],
-  ['Produção', 'Gustavo Rebelo e Bruna Ferreira'],
-  ['Produção executiva', 'Lucas Zardo'],
-  ['Direção de gênero', 'José Luiz Villamarim'],
+  ['Conteúdo', ['xxxxxxxx']],
+  ['Coordenador de Conteúdo', ['xxxxxxx']],
+  ['Analista de Produto', ['xxxxxxx', 'xxxxxxx']],
+  ['Coordenador de Produtos', ['xxxxxxx']],
+  ['Design', ['xxxxxxx', 'xxxxxxx']],
+  ['Desenvolvimento', ['xxxxxxx']],
+  ['Produtor de Design', ['xxxxxxx']],
 ];

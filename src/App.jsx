@@ -6,15 +6,14 @@ import { Story, Characters, Testimonials, Footer } from './components/Editorial'
 import { StoryPoll } from './components/StoryPoll';
 import { DivinoNews } from './components/DivinoNews';
 import { TufaoFamily } from './components/TufaoFamily';
-import { BeforeAfter, Gallery, VideoCarousel } from './components/Collections';
-import { Lightbox, TeaserModal } from './components/Dialog';
+import { BeforeAfter, Curiosities } from './components/Collections';
+import { TeaserModal } from './components/Dialog';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const root = useRef(null);
   const [teaser, setTeaser] = useState(false);
-  const [galleryIndex, setGalleryIndex] = useState(null);
 
   useLayoutEffect(() => {
     const motion = gsap.matchMedia();
@@ -47,17 +46,15 @@ export default function App() {
       <Hero onTeaser={() => setTeaser(true)} />
       <Story />
       <StoryPoll />
+      <BeforeAfter />
       <TufaoFamily />
       <DivinoNews />
       <Characters />
-      <Gallery onSelect={setGalleryIndex} />
-      <VideoCarousel />
+      <Curiosities />
       <Testimonials />
-      <BeforeAfter />
       <PremiereCTA />
     </main>
     <Footer />
     {teaser && <TeaserModal onClose={() => setTeaser(false)} />}
-    {galleryIndex !== null && <Lightbox index={galleryIndex} onChange={setGalleryIndex} onClose={() => setGalleryIndex(null)} />}
   </div>;
 }

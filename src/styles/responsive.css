@@ -10,7 +10,6 @@
 
 @media (max-width: 900px) {
   :root { --gutter: 5vw; }
-  .nucleus-familia, .nucleus-carminha { margin-inline: 0; }
   .comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -34,27 +33,17 @@
   .hero .eyebrow { margin-bottom: 3px; }
   .hero h1 { font-size: clamp(2.9rem, 13.2vw, 6.3rem); }
   .hero-line { margin: 5px 0 15px; }
-  .nucleus, .quotes { grid-template-columns: minmax(0, 1fr); }
+  .quotes { grid-template-columns: minmax(0, 1fr); }
   .timeline { grid-template-columns: 1fr; }
   .timeline li { border: 0; border-left: 1px solid var(--line); padding: 0 0 27px 18px; }
   .timeline li:last-child { padding-bottom: 0; }
   .timeline li::before { top: 8px; left: -5px; }
-  .nucleus .nucleus-image { order: 0; }
-  .nucleus-image > *, .nucleus-carminha .nucleus-image > * { min-height: 0; height: auto; aspect-ratio: 5 / 4; }
-  .gallery-grid { display: grid; grid-auto-flow: column; grid-auto-columns: min(76vw, 340px); grid-template-columns: none; grid-template-rows: clamp(280px, 94vw, 460px); overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: 5px 5px 12px; scrollbar-color: var(--accent) #332721; }
-  .gallery-item, .gallery-item:first-child { grid-row: auto; scroll-snap-align: center; }
   .heading-with-controls { flex-wrap: wrap; }
   .carousel-controls { margin-left: auto; }
-  .footer dl { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 470px) {
   .comparison-grid { grid-template-columns: 1fr; }
-  .lightbox-layout { grid-template-columns: auto 1fr auto; gap: 10px; }
-  .lightbox-layout figure { grid-column: 1 / -1; grid-row: 1; }
-  .lightbox-layout figure img { max-height: 62dvh; }
-  .light-prev { grid-column: 1; grid-row: 2; }
-  .light-next { grid-column: 3; grid-row: 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,13 +52,22 @@
 }
 
 @media (max-width: 600px) {
-  .premiere { min-height: 0; background-position: center 45px; }
-  .premiere-countdown {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    margin-block: 10px 22px;
-    background-position: center;
-    background: radial-gradient(ellipse at 50% 35%, #e2883f38, transparent 58%);
+  .premiere { min-height: 0; }
+  .party-highlight {
+    width: 130vw;
+    aspect-ratio: 1;
+    object-position: 73% center;
+    mask-image: linear-gradient(transparent, black 12% 85%, transparent);
   }
-  .countdown-clock dd { font-size: clamp(2.6rem, 12vw, 4.65rem); }
+  .party-lights::before, .party-lights::after { height: 82vw; background-size: 145% 100%; }
+  .party-lights::before { bottom: 18%; background-position: left; }
+  .party-lights::after { top: 20%; background-position: right; }
+}
+
+@media (max-width: 1000px) {
+  .footer dl > div { width: 50%; }
+}
+
+@media (max-width: 500px) {
+  .footer dl > div { width: 100%; }
 }

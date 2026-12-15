@@ -1,78 +1,137 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize, Play } from 'lucide-react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Minus, Play, Plus } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { characters } from '../data/characters';
-import { gallery, videos } from '../data/editorial';
-import { mediaUrl } from '../data/media';
+import { curiosities } from '../data/editorial';
 import { Photo, Player } from './Media';
 import 'swiper/css';
 
-export function Gallery({ onSelect }) {
-  return <section id="galeria" className="gallery section-shell" aria-labelledby="gallery-title">
-    <div className="section-heading" data-reveal>
-      <h2 id="gallery-title">O Divino está <em>de volta.</em></h2>
-    </div>
-    <div className="gallery-grid">
-      {gallery.map((item, index) => <button className="gallery-item" key={item.title}
-        aria-label={'Ampliar foto de ' + item.title} onClick={() => onSelect(index)}>
-        <Photo photo={item.image} sizes="(max-width: 720px) 85vw, 45vw" />
-        <span className="gallery-caption"><span><strong>{item.title}</strong><small>{item.actors}</small></span><Maximize size={19} /></span>
-      </button>)}
+export function StoryCarousel({ threads }) {
+  const swiper = useRef(null);
+  const [current, setCurrent] = useState(0);
+
+  function navigate(event) {
+    if (event.key === 'ArrowLeft') swiper.current.slidePrev();
+    if (event.key === 'ArrowRight') swiper.current.slideNext();
+  }
+
+  return <section id="historias" className="story-carousel" aria-label="Histórias da trama"
+    aria-roledescription="carrossel" onKeyDown={navigate} data-reveal>
+    <Swiper rewind spaceBetween={32} onSwiper={(instance) => { swiper.current = instance; }}
+      onSlideChange={(instance) => setCurrent(instance.activeIndex)}>
+      {threads.map(({ title, text, image }, index) => (
+        <SwiperSlide key={title} aria-hidden={current !== index}>
+          <article className="story-thread">
+            <Photo photo={image} sizes="(max-width: 720px) 90vw, 420px" />
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </article>
+        </SwiperSlide>
+      ))}
+    </Swiper>
+    <div className="carousel-controls">
+      <button className="icon-button" aria-label="História anterior" onClick={() => swiper.current.slidePrev()}><ChevronLeft /></button>
+      <span aria-live="polite" aria-atomic="true">
+        {current + 1} / {threads.length}
+        <span className="story-announcement"> — {threads[current].title}</span>
+      </span>
+      <button className="icon-button" aria-label="Próxima história" onClick={() => swiper.current.slideNext()}><ChevronRight /></button>
     </div>
   </section>;
 }
 
-function VideoCard({ item, onPlay }) {
-  const [enabled, setEnabled] = useState(false);
-  const ref = useRef(null);
+function PhotoGallery({ title, image, gallery, expanded, toggle }) {
+  const [current, setCurrent] = useState(0);
+  const start = useRef(null);
+  const move = (step) => setCurrent((i) => (i + step + gallery.length) % gallery.length);
+  const Icon = expanded ? Minus : Plus;
 
-  useEffect(() => {
-    const card = ref.current;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.7) card.querySelector('video')?.pause();
-    }, { threshold: 0.7 });
-    observer.observe(card);
-    return () => observer.disconnect();
-  }, []);
-
-  return <article ref={ref} className="video-card">
-    <div className="video-frame">
-      {enabled ? <Player src={item.src} poster={item.image?.src} label={item.title} onPlay={onPlay} /> : <>
-        <Photo photo={item.image} sizes="(max-width: 720px) 58vw, 27vw" />
-        {item.src
-          ? <button className="icon-button video-play" onClick={() => setEnabled(true)} aria-label={'Carregar ' + item.title}><Play /></button>
-          : item.url
-            ? <a className="icon-button video-play" href={mediaUrl(item.url)} aria-label={'Abrir vídeo oficial: ' + item.title}><Play /></a>
-            : <span className="video-pending">Vídeo a confirmar</span>}
-      </>}
-    </div>
-    <h3>{item.title}</h3>
+  return <article className={expanded ? 'curiosity scene-gallery swiper-no-swiping' : 'curiosity'}
+    onKeyDown={(event) => {
+      if (!expanded || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }}>
+    <button type="button" className="curiosity-toggle" aria-expanded={expanded}
+      aria-label={(expanded ? 'Recolher ' : 'Expandir ') + title + ', ' + gallery.length + ' fotos'}
+      onClick={() => { setCurrent(0); toggle(); }}
+      onTouchStart={(event) => { start.current = event.touches[0]; }}
+      onTouchEnd={(event) => {
+        if (!expanded || !start.current) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - start.current.clientX;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(end.clientY - start.current.clientY)) {
+          move(dx < 0 ? 1 : -1);
+        }
+      }}>
+      <span className="scene-frame">
+        <Photo photo={expanded ? gallery[current] : image} />
+        {expanded && <span className="scene-caption">{gallery[current].caption}</span>}
+      </span>
+      <span className="curiosity-label">{title}<Icon aria-hidden="true" /></span>
+    </button>
+    {expanded && <div className="carousel-controls">
+      <button className="icon-button" aria-label="Foto anterior" onClick={() => move(-1)}><ChevronLeft /></button>
+      <span aria-live="polite" aria-atomic="true">
+        {current + 1} / {gallery.length}
+        <span className="story-announcement"> — {gallery[current].alt}</span>
+      </span>
+      <button className="icon-button" aria-label="Próxima foto" onClick={() => move(1)}><ChevronRight /></button>
+    </div>}
   </article>;
 }
 
-export function VideoCarousel() {
-  const ref = useRef(null);
+export function Curiosities() {
   const swiper = useRef(null);
+  const [open, setOpen] = useState(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   const sync = (instance) => setEdges({ start: instance.isBeginning, end: instance.isEnd });
 
-  function pauseOthers(event) {
-    const current = event.currentTarget;
-    ref.current.querySelectorAll('video').forEach((video) => { if (video !== current) video.pause(); });
-  }
+  useLayoutEffect(() => {
+    const instance = swiper.current;
+    if (!instance || instance.destroyed) return;
+    const target = open ?? instance.activeIndex;
+    instance.update();
+    instance.slideTo(target, 0);
+    sync(instance);
+  }, [open]);
 
-  return <section id="videos" className="videos section-shell" ref={ref} aria-labelledby="videos-title">
+  return <section id="curiosidades" className="curiosities section-shell" aria-labelledby="curiosities-title"
+    onKeyDown={(event) => {
+      if (event.key === 'Escape' && open !== null) {
+        swiper.current.slides[open].querySelector('button').focus();
+        setOpen(null);
+      }
+    }}>
     <div className="section-heading heading-with-controls" data-reveal>
-      <div><h2 id="videos-title">Novidades direto <em>do Divino.</em></h2></div>
+      <h2 id="curiosities-title">Curiosidades</h2>
       <div className="carousel-controls">
-        <button className="icon-button" aria-label="Vídeos anteriores" disabled={edges.start} onClick={() => swiper.current.slidePrev()}><ChevronLeft /></button>
-        <button className="icon-button" aria-label="Próximos vídeos" disabled={edges.end} onClick={() => swiper.current.slideNext()}><ChevronRight /></button>
+        <button className="icon-button" aria-label="Curiosidade anterior" disabled={edges.start} onClick={() => swiper.current.slidePrev()}><ChevronLeft /></button>
+        <button className="icon-button" aria-label="Próxima curiosidade" disabled={edges.end} onClick={() => swiper.current.slideNext()}><ChevronRight /></button>
       </div>
     </div>
-    <Swiper slidesPerView={1.6} spaceBetween={14} watchSlidesProgress
-      breakpoints={{ 600: { slidesPerView: 2.6, spaceBetween: 18 }, 1000: { slidesPerView: 3.7, spaceBetween: 24 } }}
-      onSwiper={(instance) => { swiper.current = instance; sync(instance); }} onResize={sync} onSlideChange={sync}>
-      {videos.map((item) => <SwiperSlide key={item.title}><VideoCard item={item} onPlay={pauseOthers} /></SwiperSlide>)}
+    <Swiper slidesPerView="auto" spaceBetween={18} onSwiper={(instance) => { swiper.current = instance; sync(instance); }}
+      onResize={sync} onSlideChange={sync} onTransitionStart={(instance) => instance.el.querySelector('video')?.pause()}>
+      {curiosities.map(({ title, image, text, video, gallery }, index) => {
+        const expanded = open === index;
+        const toggle = () => setOpen(expanded ? null : index);
+        const Icon = expanded ? Minus : video ? Play : Plus;
+        return <SwiperSlide key={title} className={expanded ? 'expanded' : ''}>
+          {gallery ? <PhotoGallery title={title} image={image} gallery={gallery} expanded={expanded} toggle={toggle} />
+          : <article className="curiosity">
+            <button type="button" className="curiosity-toggle" aria-expanded={expanded}
+              aria-label={(expanded ? 'Recolher ' : 'Expandir ') + title}
+              onClick={toggle}>
+              {!(expanded && video) && <Photo photo={image} sizes={expanded ? '80vw' : '(max-width: 720px) 68vw, 27vw'} />}
+              <span className="curiosity-label">{title}<Icon aria-hidden="true" /></span>
+              {expanded && text && !video && <span className="curiosity-text">{text}</span>}
+            </button>
+            {expanded && video && <Player src={video} label={title} poster={image.src} autoPlay />}
+          </article>}
+        </SwiperSlide>;
+      })}
     </Swiper>
   </section>;
 }
@@ -82,7 +141,9 @@ function Comparison({ character }) {
   return <article className="comparison">
     <div className="comparison-stage" style={{ '--position': position + '%' }}>
       <Photo photo={character.current} className="comparison-now" label="Fotografia de 2027 a confirmar" sizes="(max-width: 720px) 100vw, 35vw" />
-      <Photo photo={character.past} className="comparison-then" label="Fotografia de 2012 a confirmar" sizes="(max-width: 720px) 100vw, 35vw" />
+      <div className="comparison-then">
+        <Photo photo={character.past} label="Fotografia de 2012 a confirmar" sizes="(max-width: 720px) 100vw, 35vw" />
+      </div>
       <span className="year then">2012</span><span className="year now">2027</span>
       <div className="comparison-divider" aria-hidden="true"><span><ChevronLeft size={15} /><ChevronRight size={15} /></span></div>
       <input type="range" min="0" max="100" value={position}
@@ -95,7 +156,7 @@ function Comparison({ character }) {
 }
 
 export function BeforeAfter() {
-  return <section className="before-after section-shell" aria-labelledby="comparison-title">
+  return <section id="antes-e-depois" className="before-after section-shell" aria-labelledby="comparison-title">
     <div className="section-heading" data-reveal>
       <h2 id="comparison-title">14 anos depois. <em>O que mudou?</em></h2>
       <p>Arraste o controle para comparar as duas épocas.</p>

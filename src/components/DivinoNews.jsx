@@ -49,10 +49,5 @@ export function DivinoNews() {
         <p>{profile.bio}</p>
       </div>
     </article>
-    <aside className="divino-history" aria-labelledby="divino-history-title">
-      <h3 id="divino-history-title">O Divino em 2012</h3>
-      <p>Na primeira novela, o Divino Futebol Clube reunia os moradores do bairro. Foi na sede do clube que Diógenes celebrou o casamento de Cadinho com Verônica, Noêmia e Alexia. Na continuação, o clube volta ao centro da história com os planos de Renan e o sonho de Lipe.</p>
-      <a href="#enquete">Relembre o desfecho de Cadinho</a>
-    </aside>
   </section>;
 }

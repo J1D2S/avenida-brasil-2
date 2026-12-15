@@ -1,12 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Menu, Play, X } from 'lucide-react';
-import { photos, release } from '../data/media';
+import { ArrowDown, ArrowUpRight, Menu, Play, Volume2, VolumeX, X } from 'lucide-react';
+import { mediaUrl, photos, release } from '../data/media';
 import { Photo, Wordmark } from './Media';
-import { PremiereCountdown } from './PremiereCountdown';
 
 const links = [
-  ['trama', 'A trama'], ['personagens', 'Personagens'], ['galeria', 'Galeria'], ['videos', 'Vídeos'],
+  ['trama', 'A trama'], ['personagens', 'Personagens'], ['curiosidades', 'Curiosidades'],
 ];
+
+function SoundToggle() {
+  const audio = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function toggleSound() {
+    const track = audio.current;
+    if (!track.paused) return track.pause();
+    setFailed(false);
+    try {
+      await track.play();
+    } catch (error) {
+      if (error.name !== 'AbortError') setFailed(true);
+    }
+  }
+
+  return <div className="sound-control">
+    <audio ref={audio} src={mediaUrl('audio/danza-kuduro.mp3')} preload="none" loop
+      onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+    <button type="button" className="icon-button" aria-label="Som de fundo" aria-pressed={playing}
+      title={playing ? 'Desativar som' : 'Ativar som'} onClick={toggleSound}>
+      {playing ? <Volume2 size={20} /> : <VolumeX size={20} />}
+    </button>
+    {failed && <span role="status">Áudio indisponível</span>}
+  </div>;
+}
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,6 +59,7 @@ export function Header() {
   return <header className={['site-header', (scrolled || open) && 'solid'].filter(Boolean).join(' ')}>
     <div className="header-inner">
       <a href="#inicio" aria-label="Avenida Brasil 2, início" onClick={() => setOpen(false)}><Wordmark /></a>
+      <SoundToggle />
       <button ref={toggle} className="icon-button menu-toggle" type="button" aria-controls="site-navigation"
         aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? <X /> : <Menu />}
@@ -64,11 +91,12 @@ export function Hero({ onTeaser }) {
 
 export function PremiereCTA() {
   return <section id="estreia" className="premiere" aria-labelledby="premiere-title">
-    <Photo photo={photos.jorginho} className="premiere-photo" />
+    <Photo photo={photos.palco} className="premiere-photo" />
+    <div className="party-lights" aria-hidden="true" />
     <div className="premiere-content" data-reveal>
       <Wordmark />
       <h2 id="premiere-title">O Divino está esperando por você.</h2>
-      <PremiereCountdown startsAt={release.startsAt} />
+      <Photo photo={photos.pista} className="party-highlight" />
       <div className="premiere-details">
         <p className="premiere-date">
           {release.confirmed ? 'Estreia em ' : 'Previsão de estreia em '}

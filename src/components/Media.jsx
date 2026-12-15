@@ -19,7 +19,7 @@ export function Photo({ photo, className = '', eager = false, sizes = '100vw', l
     loading={eager ? 'eager' : 'lazy'}
     fetchPriority={eager ? 'high' : undefined}
     decoding="async"
-    style={{ objectPosition: photo.position }}
+    style={{ objectPosition: photo.position, transformOrigin: photo.origin, scale: photo.zoom }}
     onError={() => setFailedSource(photo.src)}
   />;
 }

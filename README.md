@@ -15,7 +15,7 @@ npm run preview
 | --- | --- |
 | `src/data/media.js` | Logo oficial, MP4 do teaser, URL oficial do Globoplay, mês e horário de estreia. Atualize `confirmed` após a confirmação da data. |
 | `src/data/characters.js` | Fotos de 2012 e 2027 em `past` e `current` para os seis comparadores. |
-| `src/data/editorial.js` | Fotografias dos núcleos e dos depoimentos, legendas da galeria e MP4 ou URL oficial para cada vídeo vertical. |
+| `src/data/editorial.js` | Fotografias dos núcleos e depoimentos. Em `curiosities`, cada card usa `title` e `image`. Acrescente `text` para exibir um texto ou `video` para reproduzir um MP4. |
 
 Coloque arquivos locais em `public/` e use caminhos relativos a essa pasta, como `videos/teaser/oficial.mp4`. Cada foto recebe `src`, `alt` e, opcionalmente, `position`. Para incluir uma versão reduzida, preencha `small` e `widths` com as larguras reais da imagem menor e da maior, nessa ordem.
 
