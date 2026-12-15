@@ -27,6 +27,11 @@ export const characters = {
     },
   },
   muricy: { name: 'Muricy', actor: 'Eliane Giardini', past: null, current: null },
+  leleco: {
+    name: 'Leleco', actor: 'Marcos Caruso',
+    past: { src: 'images/editorial/leleco-2012.webp', alt: 'Leleco sorrindo, de regata azul e óculos na testa' },
+    current: { src: 'images/editorial/leleco-2027.webp', alt: 'Leleco de regata laranja no Divino Futebol Clube' },
+  },
   agatha: {
     name: 'Ágatha', actor: 'Karol Lannes',
     past: {

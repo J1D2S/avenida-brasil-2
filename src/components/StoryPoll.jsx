@@ -53,25 +53,14 @@ const polls = [
   },
 ];
 
-function readVote(storageKey, endings, predictions) {
-  try {
-    const vote = JSON.parse(localStorage.getItem(storageKey));
-    return endings.includes(vote?.ending) && predictions.includes(vote?.prediction) ? vote : null;
-  } catch {
-    return null;
-  }
-}
-
 function PollSlide({ poll, active }) {
   const { endings, predictions } = poll;
-  const storageKey = 'avenida-brasil:enquete:' + poll.id;
   const swiper = useSwiper();
-  const [vote, setVote] = useState(() => readVote(storageKey, endings, predictions));
+  const [vote, setVote] = useState(null);
   const result = useRef(null);
-  const submitted = useRef(false);
 
   useEffect(() => {
-    if (vote && submitted.current) {
+    if (vote) {
       swiper.updateAutoHeight();
       result.current?.focus();
     }
@@ -80,14 +69,7 @@ function PollSlide({ poll, active }) {
   function submitVote(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const answer = { ending: data.get('ending'), prediction: data.get('prediction') };
-    submitted.current = true;
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(answer));
-    } catch {
-      // The result remains available while this page is open.
-    }
-    setVote(answer);
+    setVote({ ending: data.get('ending'), prediction: data.get('prediction') });
   }
 
   return <div className="story-poll-grid" ref={(node) => { if (node) node.inert = !active; }}>

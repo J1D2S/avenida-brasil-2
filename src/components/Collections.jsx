@@ -6,7 +6,7 @@ import { curiosities } from '../data/editorial';
 import { Photo, Player } from './Media';
 import 'swiper/css';
 
-export function StoryCarousel({ threads }) {
+export function StoryCarousel({ photos }) {
   const swiper = useRef(null);
   const [current, setCurrent] = useState(0);
 
@@ -15,30 +15,26 @@ export function StoryCarousel({ threads }) {
     if (event.key === 'ArrowRight') swiper.current.slideNext();
   }
 
-  return <section id="historias" className="story-carousel" aria-label="Histórias da trama"
+  return <section id="galeria-lucinda" className="story-carousel" aria-label="Fotos do lixão e de Mãe Lucinda"
     aria-roledescription="carrossel" onKeyDown={navigate} data-reveal>
     <Swiper rewind spaceBetween={32} onSwiper={(instance) => { swiper.current = instance; }}
       onSlideChange={(instance) => setCurrent(instance.activeIndex)}>
-      {threads.map(({ title, text, image }, index) => (
-        <SwiperSlide key={title} aria-hidden={current !== index}>
-          <article className="story-thread">
-            <Photo photo={image} sizes="(max-width: 720px) 90vw, 420px" />
-            <div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          </article>
+      {photos.map((photo, index) => (
+        <SwiperSlide key={photo.src} aria-hidden={current !== index}>
+          <div className="story-frame">
+            <Photo photo={photo} sizes="(max-width: 920px) 100vw, 640px" />
+          </div>
         </SwiperSlide>
       ))}
     </Swiper>
-    <div className="carousel-controls">
-      <button className="icon-button" aria-label="História anterior" onClick={() => swiper.current.slidePrev()}><ChevronLeft /></button>
+    {photos.length > 1 && <div className="carousel-controls">
+      <button className="icon-button" aria-label="Foto anterior" onClick={() => swiper.current.slidePrev()}><ChevronLeft /></button>
       <span aria-live="polite" aria-atomic="true">
-        {current + 1} / {threads.length}
-        <span className="story-announcement"> — {threads[current].title}</span>
+        {current + 1} / {photos.length}
+        <span className="story-announcement"> — {photos[current].alt}</span>
       </span>
-      <button className="icon-button" aria-label="Próxima história" onClick={() => swiper.current.slideNext()}><ChevronRight /></button>
-    </div>
+      <button className="icon-button" aria-label="Próxima foto" onClick={() => swiper.current.slideNext()}><ChevronRight /></button>
+    </div>}
   </section>;
 }
 
@@ -162,7 +158,7 @@ export function BeforeAfter() {
       <p>Arraste o controle para comparar as duas épocas.</p>
     </div>
     <div className="comparison-grid">
-      {['carminha', 'nina', 'jorginho', 'tufao', 'muricy', 'agatha'].map((id) => <Comparison key={id} character={characters[id]} />)}
+      {['carminha', 'nina', 'jorginho', 'tufao', 'leleco', 'agatha'].map((id) => <Comparison key={id} character={characters[id]} />)}
     </div>
   </section>;
 }

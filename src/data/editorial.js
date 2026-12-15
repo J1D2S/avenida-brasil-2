@@ -5,23 +5,19 @@ export const story = {
     'Quatorze anos depois dos acontecimentos que abalaram o Divino, no subúrbio carioca,',
     'Carminha (Adriana Esteves) volta com fama de mulher redimida.',
   ],
+  gallery: [
+    { src: 'images/editorial/moldura-trama-principal-2.webp', alt: 'Mãe Lucinda sorri com as crianças ao redor de uma gaiola no lixão' },
+    { src: 'images/editorial/moldura-trama-principal-3.webp', alt: 'Casa de Mãe Lucinda revestida de latas, com rodas de bicicleta no quintal' },
+    { src: 'images/editorial/moldura-trama-principal.webp', alt: 'Rita ainda criança corre pelo lixão com um saco nas mãos' },
+  ],
   opening: [
     'Depois de cumprir pena pela morte de Max (Marcello Novaes), Carminha transformou a casa de Mãe Lucinda (Vera Holtz) em uma ONG. A instituição acolhe pessoas que ficaram desamparadas com o fechamento do antigo lixão.',
     'Longe do Divino, Carmen Lúcia Araújo conquistou o respeito da comunidade e virou exemplo de superação na imprensa. Quando vê na televisão uma homenagem ao trabalho da ex-nora, Muricy (Eliane Giardini) passa a defendê-la diante de uma família que ainda desconfia dela.',
   ],
-  quote: 'A Carminha volta como presidente da ONG Mãe Lucinda e começa a se reaproximar da família do Tufão.',
-  threads: [
-    {
-      title: 'Um convite para voltar',
-      image: { src: 'images/editorial/mansao-fachada.jpg', alt: 'Fachada da mansão de Tufão' },
-      text: 'A defesa de Muricy logo vira convite. Ao perceber a falta que Carminha faz a Ágatha (Karol Lannes), ela chama a ex-nora para o almoço de aniversário da neta, na casa de Tufão (Murilo Benício). Carminha sabe que Jorginho não estará lá. O convite é a oportunidade de se aproximar da filha no início da vida adulta.',
-    },
-    {
-      title: 'Do outro lado do oceano',
-      image: { ...photos.casal, position: 'center 5%' },
-      text: 'Nina (Débora Falabella) e Jorginho (Cauã Reymond) tentam reconstruir a vida longe do Divino. Mesmo a um oceano de distância, a notícia da volta de Carminha abala Nina, que ainda carrega as marcas da infância e dos anos que dedicou à vingança contra a ex-madrasta.',
-    },
-  ],
+  ocean: {
+    title: 'Do outro lado do oceano',
+    text: 'Nina (Débora Falabella) e Jorginho (Cauã Reymond) tentam reconstruir a vida longe do Divino. Mesmo a um oceano de distância, a notícia da volta de Carminha abala Nina, que ainda carrega as marcas da infância e dos anos que dedicou à vingança contra a ex-madrasta.',
+  },
 };
 
 export const nuclei = [

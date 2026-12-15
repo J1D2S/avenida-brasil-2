@@ -25,23 +25,16 @@ export function Story() {
       <p><span>{story.lead[0]}</span>{' '}<span>{story.lead[1]}</span></p>
     </div>
     <div className="story-copy">
-      <div className="story-lucinda-box" data-reveal>
-        <div className="story-lucinda-copy">
+      <div className="story-lucinda-box">
+        <StoryCarousel photos={story.gallery} />
+        <div className="story-lucinda-copy" data-reveal>
           {story.opening.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        <figure className="story-lucinda">
-          <div className="story-lucinda-photos">
-            <img src={mediaUrl('images/editorial/casa-mae-lucinda.jpg')} alt="Mãe Lucinda diante da casa revestida de latas no antigo lixão" width="1000" height="666" loading="lazy" />
-            <img src={mediaUrl('images/editorial/mae-lucinda.jpg')} alt="Retrato de Vera Holtz como Mãe Lucinda" width="1000" height="666" loading="lazy" />
-          </div>
-          <figcaption>Vera Holtz como Mãe Lucinda em Avenida Brasil (2012).</figcaption>
-        </figure>
       </div>
-      <figure id="fala-carminha" className="story-quote" data-story-fade>
-        <blockquote>“{story.quote}”</blockquote>
-        <figcaption>Adriana Esteves, intérprete de Carminha</figcaption>
-      </figure>
-      <StoryCarousel threads={story.threads} />
+      <article id="historias" className="story-thread" data-reveal>
+        <h3>{story.ocean.title}</h3>
+        <p>{story.ocean.text}</p>
+      </article>
       <p className="story-question" data-story-fade>Carminha realmente mudou?</p>
     </div>
   </section>;

@@ -148,30 +148,37 @@ img.wordmark { display: block; width: auto; aspect-ratio: 5 / 6; object-fit: con
 .story-copy { container-type: inline-size; max-width: 1320px; margin-inline: auto; }
 .story-copy > * + * { margin-top: clamp(20px, 3vw, 36px); }
 
-.story-quote {
-  max-width: 880px;
-  margin: clamp(32px, 5vw, 64px) auto;
-  text-align: center;
+.story-lucinda-box {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  align-items: center;
+  gap: 3cqw;
 }
-.story-quote blockquote {
-  margin: 0;
-  font: 700 clamp(1.85rem, 4.3cqw, 3.25rem)/1.06 var(--display);
-  color: var(--terracotta);
+.story-lucinda-copy {
+  color: #20130b;
+  font-size: calc(max(1rem, 1.52cqw) + 5px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.story-lucinda-copy p + p { margin-top: 1em; }
+@container (max-width: 820px) {
+  .story-lucinda-box { grid-template-columns: 100%; gap: 28px; }
+  .story-lucinda-box .story-carousel { width: min(100%, 540px); margin-inline: auto; }
+}
+.story-carousel { width: 100%; min-width: 0; max-width: 1200px; margin-inline: auto; }
+.story-carousel .swiper-slide { height: auto; }
+.story-frame { aspect-ratio: 1505 / 1045; }
+.story-frame img { width: 100%; height: auto; }
+.story-thread {
+  margin-inline: calc(-1 * var(--gutter));
+  padding: clamp(32px, 4vw, 60px) var(--gutter);
+  background: #ffa25e;
+  color: #491a03;
+  text-align: center;
   text-wrap: balance;
 }
-.story-quote figcaption { margin-top: 16px; font-size: .92rem; }
-.story-carousel { max-width: 1040px; margin-inline: auto; }
-.story-carousel .swiper-slide { height: auto; }
-.story-thread {
-  height: 100%;
-  display: grid;
-  grid-template-columns: 39% 1fr;
-  align-items: center;
-  gap: 4%;
-}
-.story-thread img { width: 100%; height: 100%; min-height: 0; aspect-ratio: 5 / 4; object-fit: cover; }
-.story-thread h3 { font-size: clamp(2rem, 4cqw, 3rem); margin-bottom: 16px; color: var(--terracotta); }
-.story-thread p { font-size: clamp(1rem, 1.6cqw, 1.125rem); }
+.story-thread h3 { font-size: clamp(2rem, 4cqw, 3rem); margin-bottom: 16px; }
+.story-thread p { max-width: 76ch; margin-inline: auto; font-size: clamp(1rem, 1.6cqw, 1.125rem); }
 .story-carousel .carousel-controls {
   align-items: center;
   justify-content: center;
@@ -184,8 +191,7 @@ img.wordmark { display: block; width: auto; aspect-ratio: 5 / 6; object-fit: con
 .story-carousel .icon-button:hover { color: var(--paper); }
 .story-announcement { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 @container (max-width: 650px) {
-  .story-thread { display: block; }
-  .story-thread img { height: auto; aspect-ratio: 16 / 9; margin-bottom: 20px; }
+  .story-frame { max-width: 480px; margin: 0 auto 20px; }
   .story-thread h3 { margin-bottom: 10px; }
 }
 .story-question {
@@ -194,7 +200,8 @@ img.wordmark { display: block; width: auto; aspect-ratio: 5 / 6; object-fit: con
   padding-block: clamp(24px, 5vw, 56px);
   border-block: 1px solid var(--line);
   text-align: center;
-  font: 700 clamp(2.75rem, 7vw, 6.5rem)/.95 var(--display);
+  font: 700 min(8.8cqw, 92px)/1.1 var(--display);
+  white-space: nowrap;
   color: var(--terracotta);
 }
 .nucleus-copy > p + p { margin-top: 1em; }
@@ -487,14 +494,72 @@ img.wordmark { display: block; width: auto; aspect-ratio: 5 / 6; object-fit: con
 }
 
 .tufao-family { --section-bg: var(--ink); }
-.tufao-family-heading { padding: clamp(64px, 9vw, 140px) var(--gutter) clamp(24px, 4vw, 56px); }
-.tufao-family-heading h2 em { display: block; margin-top: 12px; font-size: .48em; line-height: 1.05; }
-.tufao-family-heading p { max-width: 60ch; margin-top: 20px; color: var(--muted); }
-.tufao-family-photo { display: block; width: 100%; height: auto; }
-.tufao-family-content { padding: clamp(32px, 6vw, 84px) var(--gutter) clamp(64px, 9vw, 140px); }
-.tufao-family-stories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
-.tufao-family-stories article { border-top: 1px solid var(--accent); padding-top: 16px; }
-.tufao-family-stories h3 { font-size: clamp(1.75rem, 3vw, 2.75rem); margin-bottom: 12px; }
+.family-map, .family-scene { position: relative; }
+.tufao-family-photo { width: 100%; height: auto; }
+.tufao-family-heading {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 1.5vw 0 4vw;
+  text-align: center;
+  background: linear-gradient(#100905ed, #150b06a6 55%, transparent);
+  text-shadow: 0 2px 10px #000b;
+}
+.tufao-family-heading h2 { font-size: 4.7vw; }
+.tufao-family-heading h2 em { display: block; margin-top: .45vw; font-size: .47em; line-height: 1.05; }
+.family-line {
+  position: absolute;
+  bottom: 15%;
+  width: 2px;
+  background: #ffcf9a;
+  box-shadow: 0 0 3px #000;
+  pointer-events: none;
+}
+.family-point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(28px, 6vw, 46px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 4px #ffa25e55, 0 2px 8px #0009;
+  padding: 0;
+  background: #20120de6;
+  font: 700 clamp(15px, 1.3vw, 19px) var(--body);
+}
+.family-point[aria-pressed=true] { background: #ffa25e; color: var(--ink); }
+.tufao-family-stories {
+  position: relative;
+  margin: -10vw clamp(4vw, 50vw - 500px, 14vw) 0;
+  padding: clamp(18px, 2vw, 32px);
+  min-height: 12rem;
+  border-top: 2px solid #ffa25e;
+  background: #25150ff7;
+  box-shadow: 0 8px 24px #10080580;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.5;
+}
+.tufao-family-stories h3 {
+  padding-right: 140px;
+  font-size: clamp(1.75rem, 2.4vw, 3.5rem);
+  margin-bottom: 20px;
+  color: #ffa25e;
+}
+.family-controls {
+  position: absolute;
+  top: clamp(8px, 1.4vw, 26px);
+  right: clamp(12px, 2vw, 32px);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: .875rem;
+}
+.tufao-family-content { padding: clamp(32px, 5vw, 72px) var(--gutter) clamp(64px, 9vw, 140px); }
+.tufao-family-content > p { max-width: 64ch; margin: auto; text-align: center; font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
+@media (max-width: 1099px) {
+  .family-map { padding-top: 5vw; }
+  .tufao-family-heading { top: -5vw; }
+  .tufao-family-heading h2 { font-size: 7.5vw; }
+}
 .tufao-mansion { margin: clamp(28px, 5vw, 64px) 0 0; }
 .tufao-mansion-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
 .tufao-mansion-grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -502,55 +567,6 @@ img.wordmark { display: block; width: auto; aspect-ratio: 5 / 6; object-fit: con
 .tufao-mansion figcaption { margin-top: 8px; color: var(--muted); font-size: .85rem; }
 
 @media (max-width: 720px) {
-  .tufao-family-stories { grid-template-columns: 1fr; }
   .tufao-mansion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tufao-mansion-grid img:first-child { grid-column: span 2; grid-row: auto; height: auto; }
-}
-
-.story-lucinda-box {
-  --fade: clamp(36px, 8cqw, 110px);
-  --paper-size: 134% 170%;
-  display: grid;
-  grid-template-columns: 41% 1fr;
-  grid-template-areas: "photos copy";
-  gap: 2.2cqw;
-  padding: clamp(20px, 4cqw, 54px);
-  color: #20130b;
-  background:
-    linear-gradient(to right, var(--paper), transparent var(--fade) calc(100% - var(--fade)), var(--paper)),
-    linear-gradient(to bottom, var(--paper), transparent var(--fade) calc(100% - var(--fade)), var(--paper)),
-    #ffe4bd url('/images/identidade/moldura.webp') 50% 45% / var(--paper-size) no-repeat;
-}
-.story-lucinda-copy {
-  grid-area: copy;
-  border-left: 1px solid #934d2180;
-  padding-left: 2cqw;
-  font-size: max(1rem, 1.52cqw);
-  font-weight: 500;
-  line-height: 1.5;
-}
-.story-lucinda-copy::before {
-  content: "";
-  display: block;
-  height: 1px;
-  margin: .7cqw 0 3cqw;
-  background: linear-gradient(90deg, #934d2140, #934d21, #934d2140);
-}
-.story-lucinda-copy p + p { margin-top: 1.7em; }
-.story-lucinda { grid-area: photos; }
-.story-lucinda-photos { display: grid; gap: .6cqw; }
-.story-lucinda-photos img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.story-lucinda figcaption { margin-top: 6px; font-size: max(.8rem, 1.2cqw); font-style: italic; line-height: 1.35; }
-
-@container (max-width: 820px) {
-  .story-lucinda-box {
-    grid-template-columns: 1fr;
-    grid-template-areas: "photos" "copy";
-    gap: 20px;
-    --paper-size: auto 170%;
-  }
-  .story-lucinda-copy { border: 0; padding: 0; }
-  .story-lucinda-copy::before { margin: 0 0 18px; }
-  .story-lucinda-copy p + p { margin-top: 1em; }
-  .story-lucinda-photos { gap: 6px; }
 }
