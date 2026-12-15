@@ -10,16 +10,22 @@ import { Photo } from './Media';
 
 export function Story() {
   return <section id="trama" className="story section-shell" aria-labelledby="story-title">
-    <div className="section-heading" data-story-fade>
+    <div className="section-heading">
       <h2 id="story-title">O passado está <em>de volta</em></h2>
     </div>
-    <ol className="timeline" aria-label="Linha do tempo" data-story-fade>
+    <ol className="timeline" aria-label="Linha do tempo">
       <li><time dateTime="2012">2012</time><span>O início de uma história inesquecível.</span></li>
       <li><time dateTime="2027">2027</time><span>O retorno ao Divino.</span></li>
     </ol>
+    <div className="story-portrait">
+      <div className="portrait-slot">
+        <img src={mediaUrl('images/editorial/carminha-ong.webp')} width="663" height="1350"
+          alt="Carminha de braços cruzados com a camiseta da ONG Mãe Lucinda" />
+      </div>
+      <p><span>{story.lead[0]}</span>{' '}<span>{story.lead[1]}</span></p>
+    </div>
     <div className="story-copy">
       <div className="story-lucinda-box" data-reveal>
-        <p className="story-lead">{story.lead}</p>
         <div className="story-lucinda-copy">
           {story.opening.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
@@ -32,8 +38,6 @@ export function Story() {
         </figure>
       </div>
       <figure id="fala-carminha" className="story-quote" data-story-fade>
-        <img src={mediaUrl('images/editorial/carminha-ong.webp')} width="663" height="1350"
-          alt="Carminha de braços cruzados com a camiseta da ONG Mãe Lucinda" loading="lazy" />
         <blockquote>“{story.quote}”</blockquote>
         <figcaption>Adriana Esteves, intérprete de Carminha</figcaption>
       </figure>

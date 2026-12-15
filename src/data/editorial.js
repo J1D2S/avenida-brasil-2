@@ -1,7 +1,10 @@
 import { photos } from './media';
 
 export const story = {
-  lead: 'Quatorze anos depois dos acontecimentos que abalaram o Divino, no subúrbio carioca, Carminha (Adriana Esteves) volta com fama de mulher redimida.',
+  lead: [
+    'Quatorze anos depois dos acontecimentos que abalaram o Divino, no subúrbio carioca,',
+    'Carminha (Adriana Esteves) volta com fama de mulher redimida.',
+  ],
   opening: [
     'Depois de cumprir pena pela morte de Max (Marcello Novaes), Carminha transformou a casa de Mãe Lucinda (Vera Holtz) em uma ONG. A instituição acolhe pessoas que ficaram desamparadas com o fechamento do antigo lixão.',
     'Longe do Divino, Carmen Lúcia Araújo conquistou o respeito da comunidade e virou exemplo de superação na imprensa. Quando vê na televisão uma homenagem ao trabalho da ex-nora, Muricy (Eliane Giardini) passa a defendê-la diante de uma família que ainda desconfia dela.',
