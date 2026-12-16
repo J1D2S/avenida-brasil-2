@@ -1,3 +1,5 @@
+import joaoPortrait from '../../fotos/sessao-frases/joao-emanuel.png';
+import ricardoPortrait from '../../fotos/sessao-frases/ricardo-waddington.png';
 import { photos } from './media';
 
 export const story = {
@@ -80,12 +82,12 @@ export const curiosities = [
 
 export const testimonials = [
   {
-    name: 'João Emanuel Carneiro', role: 'Autor', image: null,
+    name: 'João Emanuel Carneiro', role: 'Autor', image: joaoPortrait,
     quote: 'A trama gira em torno de Carminha, que reaparece anos depois com um discurso de redenção, admirada por todos e tratada como exemplo de superação.',
     summary: 'O autor explica que a história permite reencontrar personagens conhecidos, descobrir novos rostos e acompanhar o que aconteceu com cada um deles ao longo dos anos.',
   },
   {
-    name: 'Ricardo Waddington', role: 'Direção artística', image: null,
+    name: 'Ricardo Waddington', role: 'Direção artística', image: ricardoPortrait,
     quote: "'Avenida Brasil 2' é uma continuação e mantém a marca que sempre definiu a obra: velocidade de trama, acontecimento a cada capítulo, uma história que não para de andar.",
     summary: 'A continuação mantém o ritmo característico da obra original, agora explorando novos conflitos e dinâmicas provocadas pela chegada de novos personagens ao Divino.',
   },

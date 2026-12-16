@@ -84,19 +84,36 @@ export function Characters() {
 }
 
 export function Testimonials() {
+  const [index, setIndex] = useState(0);
+  const item = testimonials[index];
+  const count = testimonials.length;
+
+  function move(step) {
+    setIndex((current) => (current + step + count) % count);
+  }
+
   return <section className="testimonials section-shell" aria-labelledby="testimonials-title">
     <div className="section-heading" data-reveal>
-      <h2 id="testimonials-title">Uma história que <em>nunca terminou.</em></h2>
+      <h2 id="testimonials-title">Uma história que <em>nunca terminou</em></h2>
     </div>
-    <div className="quotes">
-      {testimonials.map((item) => <article className="quote" key={item.name} data-reveal>
+    <div className="quotes" data-reveal>
+      <div className="carousel-controls">
+        <button type="button" className="icon-button" aria-label="Depoimento anterior" aria-controls="quote" onClick={() => move(-1)}>
+          <ChevronLeft />
+        </button>
+        <span>{index + 1} / {count}</span>
+        <button type="button" className="icon-button" aria-label="Próximo depoimento" aria-controls="quote" onClick={() => move(1)}>
+          <ChevronRight />
+        </button>
+      </div>
+      <article className="quote" id="quote" aria-live="polite" aria-atomic="true">
         <div className="quote-author">
-          <Photo photo={item.image} label="Retrato a confirmar" />
+          {item.image && <img src={item.image} alt="" loading="lazy" width="1505" height="1300" />}
           <div><h3>{item.name}</h3><p className="eyebrow">{item.role}</p></div>
         </div>
         <blockquote>“{item.quote}”</blockquote>
         <p>{item.summary}</p>
-      </article>)}
+      </article>
     </div>
   </section>;
 }

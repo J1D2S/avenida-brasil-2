@@ -33,7 +33,9 @@
   .hero .eyebrow { margin-bottom: 3px; }
   .hero h1 { font-size: clamp(2.9rem, 13.2vw, 6.3rem); }
   .hero-line { margin: 5px 0 15px; }
-  .quotes { grid-template-columns: minmax(0, 1fr); }
+  .quotes .carousel-controls { position: static; transform: none; justify-content: center; margin-bottom: 18px; }
+  .quote-author { padding-right: 0; gap: 10px; }
+  .quote-author h3 { font-size: clamp(1.5rem, 7.5vw, 1.8rem); }
   .timeline li { padding-top: 12px; gap: 6px; font-size: .875rem; }
   .timeline time { line-height: 1; }
   .heading-with-controls { flex-wrap: wrap; }

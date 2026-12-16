@@ -2,12 +2,6 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { mediaUrl } from '../data/media';
 
-const mansionPhotos = [
-  { file: 'mansao-portao.jpg', alt: 'Vista da mansão de Tufão a partir do portão aberto' },
-  { file: 'mansao-jardim.jpg', alt: 'Jardim da mansão de Tufão com os morros ao fundo' },
-  { file: 'mansao-fachada.jpg', alt: 'Arcos e torres da fachada da mansão de Tufão' },
-];
-
 // Coordinates follow the uncropped family photo, in percentages.
 const members = [
   {
@@ -78,15 +72,6 @@ export function TufaoFamily() {
           <button type="button" className="icon-button" aria-label="Próximo personagem" onClick={() => setSelected((selected + 1) % members.length)}><ChevronRight /></button>
         </div>
       </div>
-    </div>
-    <div className="tufao-family-content">
-      <p>A mansão mais famosa do Divino continua sendo o ponto de encontro da família, entre festas, brigas e palpites na vida uns dos outros.</p>
-      <figure className="tufao-mansion">
-        <div className="tufao-mansion-grid">
-          {mansionPhotos.map(({ file, alt }) => <img key={file} src={mediaUrl('images/editorial/' + file)} alt={alt} loading="lazy" />)}
-        </div>
-        <figcaption>A mansão de Tufão, do portão à fachada.</figcaption>
-      </figure>
     </div>
   </section>;
 }

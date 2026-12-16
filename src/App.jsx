@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const root = useRef(null);
+  const [started, setStarted] = useState(false);
   const [teaser, setTeaser] = useState(false);
 
   useLayoutEffect(() => {
@@ -74,7 +75,7 @@ export default function App() {
 
   return <div ref={root}>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <Header />
+    <Header started={started} onStart={() => setStarted(true)} />
     <main id="conteudo">
       <Hero onTeaser={() => setTeaser(true)} />
       <Story />
