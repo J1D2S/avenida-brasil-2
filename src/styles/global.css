@@ -224,20 +224,31 @@ img.wordmark { display: block; width: auto; aspect-ratio: 5 / 6; object-fit: con
 .nuclei .section-heading { margin-bottom: clamp(20px, 3vw, 40px); }
 .nucleus { display: grid; grid-template-columns: 45% 1fr; }
 .nucleus-image { position: relative; min-height: 360px; }
-.nucleus-image > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nucleus-image > :is(img, .media-placeholder) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nucleus-photo-controls {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; border-radius: 30px;
+  background: #100d0cda; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.nucleus-photo-controls .icon-button { width: 44px; height: 44px; }
 .nucleus-copy { padding: clamp(24px, 3vw, 46px); background: #30211a; }
 .nucleus-copy h3 { margin-bottom: 16px; font-size: clamp(2rem, 3.5vw, 3.2rem); }
 .nucleus-copy > p:not(.eyebrow) { color: #f0ded0; }
 .nucleus-divino .nucleus-copy { background: #77361f; }
 .nucleus-divino .eyebrow { color: #ffcead; }
-.nucleus-familia { background: #3f2c22; }
-.nucleus-familia .nucleus-image img { object-fit: contain; }
-.nucleus-familia .nucleus-copy { background: transparent; }
-.nucleus-carminha .nucleus-copy { background: #343626; }
+.nucleus-loja { background: #27191d; }
+.nucleus-loja .nucleus-copy { background: #522b36; }
+.nucleus-loja .nucleus-image > img { height: calc(100% - 68px); }
+.nucleus-futebol { background: #172b22; }
+.nucleus-futebol .nucleus-copy { background: #243d30; }
+:is(.nucleus-loja, .nucleus-futebol, .nucleus-lixao) .nucleus-image img { object-fit: contain; }
+.nucleus-lixao { background: #22241c; }
+.nucleus-lixao .nucleus-copy { background: #343626; }
 @media (max-width: 820px) {
   .nucleus { grid-template-columns: 1fr; }
   .nucleus-image { min-height: 0; aspect-ratio: 16 / 9; }
-  .nucleus-familia .nucleus-image { aspect-ratio: 3 / 2; }
+  .nucleus-loja .nucleus-image { aspect-ratio: 1; max-height: 480px; width: 100%; }
+  :is(.nucleus-futebol, .nucleus-lixao) .nucleus-image { aspect-ratio: 3 / 2; }
 }
 .cast { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--line); }
 .cast li { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 8px 0; font-size: .92rem; }
@@ -312,6 +323,11 @@ img.wordmark { display: block; width: auto; aspect-ratio: 5 / 6; object-fit: con
 .quote > p { color: var(--muted); }
 
 .before-after { background: var(--paper); color: var(--ink); }
+.before-after .section-heading { text-align: center; }
+.before-after h2 em {
+  display: block; margin-top: 12px; font-size: clamp(1.6rem, 3.5vw, 3.25rem);
+  line-height: 1.05; letter-spacing: normal; text-wrap: balance;
+}
 .comparison-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 15px; }
 .comparison-stage { position: relative; overflow: hidden; aspect-ratio: 4 / 4.1; background: #30251e; contain: layout paint; }
 .comparison-stage:focus-within { outline: 3px solid var(--terracotta); outline-offset: 3px; }
@@ -438,7 +454,7 @@ img.wordmark { display: block; width: auto; aspect-ratio: 5 / 6; object-fit: con
 html:has(.audio-welcome[open]) { overflow: hidden; }
 .audio-welcome {
   width: min(420px, calc(100% - 32px));
-  border: 1px solid var(--line); border-radius: 6px;
+  border: 1px solid var(--line); border-radius: 32px;
   background: radial-gradient(ellipse at top, #48271b, var(--ink) 72%);
   text-align: center; overscroll-behavior: contain;
 }

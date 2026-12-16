@@ -24,7 +24,13 @@ export const story = {
 
 export const nuclei = [
   {
-    id: 'divino', name: 'O Divino', title: 'O Divino continua sendo o Divino.', image: photos.jorginho,
+    id: 'divino', name: 'O Divino', title: 'O Divino continua sendo o Divino.',
+    images: [
+      photos.jorginho,
+      { src: 'images/editorial/divino-silas.jpg', alt: 'Silas ao microfone em um carro decorado com balões de coração' },
+      { src: 'images/editorial/divino-caminhonete.jpg', alt: 'Caminhonete vermelha do Mensagens do Silas nas ruas do Divino', position: 'right top' },
+      { src: 'images/editorial/divino-suelen.jpg', alt: 'Suelen com uma bolsa no ombro', position: 'center top' },
+    ],
     cast: ['salome', 'renan', 'jade'],
     copy: [
       'O cotidiano do subúrbio carioca volta a ser o cenário de encontros, fofocas, romances, rivalidades e disputas.',
@@ -32,31 +38,45 @@ export const nuclei = [
     ],
   },
   {
-    id: 'familia', name: 'A família de Tufão', title: 'Algumas feridas nunca cicatrizam.',
-    image: { src: 'images/editorial/familia-tufao.jpg', alt: 'A família de Tufão reunida no Divino Futebol Clube' },
-    cast: ['tufao', 'muricy', 'agatha'],
+    id: 'futebol', name: 'Divino F.C.', title: 'O Futebol no Divino',
+    images: [
+      { src: 'images/editorial/futebol-divino-jorginho.jpg', alt: 'Débora e Tufão conversam com Jorginho à beira do campo' },
+      { src: 'images/editorial/futebol-divino-treino.jpg', alt: 'Jorginho, Iran, Roni e Leandro treinam no campo do Divino F.C.' },
+    ],
+    cast: ['jorginho', 'tufao', 'renan'],
     copy: [
-      'Tufão construiu uma vida ainda mais bem-sucedida, mas a chegada de Carminha ameaça a tranquilidade da família.',
-      'Enquanto Muricy acredita na transformação da antiga nora, os demais integrantes não escondem suas desconfianças.',
+      'Foi com a camisa do Divino F.C. que Jorginho dividiu o campo com Iran, Roni e Leandro. Até na hora do treino, os problemas do coração chegavam ao gramado.',
+      'Anos depois, a disputa é pelo comando do clube. Renan Vitória se aproxima de Tufão e da diretoria para assumir o controle do Divino F.C.',
     ],
   },
   {
-    id: 'carminha', name: 'Carminha', title: 'Uma nova mulher. O mesmo passado?', image: { ...photos.carminha, position: 'center 7%' },
-    cast: ['carminha', 'renan', 'agatha'],
+    id: 'loja', name: 'A Elegância', title: 'A loja do Diógenes',
+    images: [
+      { src: 'images/editorial/loja-darkson.jpg', alt: 'Darkson anuncia as ofertas de biquíni, calça roxa e salto alto' },
+      { src: 'images/editorial/loja-vitrine.jpg', alt: 'Darkson chama a atenção de quem passa na porta da loja' },
+      { src: 'images/editorial/loja-suelen.jpg', alt: 'Suelen sorri com a camiseta da loja A Elegância' },
+      { src: 'images/editorial/loja-diogenes.jpg', alt: 'Diógenes abraça Leandro e Roni' },
+      { src: 'images/editorial/loja-leandro-roni.jpg', alt: 'Leandro e Roni com as camisetas da loja' },
+    ],
+    cast: ['diogenes', 'darkson', 'suelen', 'leandro', 'roni'],
     copy: [
-      'Depois de cumprir pena pela morte de Max, Carminha retorna com uma imagem completamente diferente.',
-      'À frente da ONG Mãe Lucinda, ela conquista reconhecimento público e começa a se reaproximar da família de Tufão.',
-      'Mas existe uma dúvida: sua transformação é verdadeira ou faz parte de um novo plano?',
+      'Na porta da loja de moda feminina de Diógenes, Darkson transforma a calçada em passarela. De microfone na mão e salto alto, ele mesmo desfila as peças para atrair a freguesia.',
+      'Suelen, Leandro e Roni também vestem a camisa da loja. E, quando os três se juntam, o bairro ganha assunto para o dia inteiro.',
     ],
   },
   {
-    id: 'casal', name: 'Nina e Jorginho', title: 'Nem todo recomeço é fácil.', image: { ...photos.casal, position: 'center 5%' },
-    cast: ['nina', 'jorginho'],
+    id: 'lixao', name: 'Rita e Batata', title: 'O lixão',
+    images: [
+      { src: 'images/editorial/lixao-rita.jpg', alt: 'Rita corre pelo lixão carregando um saco' },
+      { src: 'images/editorial/lixao-lucinda.jpg', alt: 'Mãe Lucinda ri com as crianças em volta de uma gaiola' },
+      { src: 'images/editorial/lixao-despedida.jpg', alt: 'Rita acena pela janela de um carro azul' },
+      { src: 'images/editorial/lixao-batata.jpg', alt: 'Carminha oferece chocolate a Batata no lixão' },
+      { src: 'images/editorial/lixao-casamento.jpg', alt: 'Batata beija a testa de Rita no casamento de brincadeira' },
+    ],
+    cast: ['rita', 'batata', 'lucinda', 'carminha'],
     copy: [
-      'Depois de construírem uma família no Catar, Nina e Jorginho enfrentam uma perda devastadora.',
-      'A morte do único filho provoca uma crise no casamento, enquanto Nina abandona a carreira e se fecha emocionalmente.',
-      'A notícia da reaproximação de Carminha com a família de Tufão faz Nina querer voltar ao Brasil.',
-      'O retorno ao Divino pode representar uma nova chance, mas também traz de volta os fantasmas do passado.',
+      'Abandonada por Carminha no lixão, Rita encontra abrigo na casa de Mãe Lucinda. É ali que conhece Batata, seu primeiro amor.',
+      'Com flores de papel e corações de papelão, os dois se casam de brincadeira. Anos depois, quando voltarem a se encontrar, Rita será Nina e Batata será Jorginho.',
     ],
   },
 ];
@@ -74,10 +94,10 @@ const scenePhotos = [
 
 export const curiosities = [
   { title: 'Cena Marcante', image: { ...scenePhotos.find(photo => photo.id === '19_a'), position: '43% center' }, gallery: scenePhotos },
-  { title: 'A ONG Mãe Lucinda', image: photos.carminha, text: story.opening[0] },
-  { title: 'Jorginho no Divino', image: photos.jorginho },
-  { title: 'A volta de Nina', image: photos.nina, text: 'A notícia da reaproximação de Carminha com a família de Tufão faz Nina querer voltar ao Brasil.' },
-  { title: 'Nina e Jorginho', image: photos.casal },
+  { title: 'Esquenta do elenco', image: { src: 'images/editorial/Bast1.jpg', alt: 'Atriz de branco sorri ao receber aplausos no auditório' }, text: story.opening[0] },
+  { title: 'Carauto é novidade.', image: { src: 'images/editorial/Bast2.jpg', alt: 'Atriz ergue o punho diante da faixa “Pra sempre Tufão”', position: '22% center' } },
+  { title: 'Video Show passou por aqui', image: { src: 'images/editorial/Bast3.jpg', alt: 'Dois atores ao lado de um sofá e uma televisão no cenário do lixão' }, text: 'A notícia da reaproximação de Carminha com a família de Tufão faz Nina querer voltar ao Brasil.' },
+  { title: 'Apresentação no Municipal', image: { src: 'images/editorial/Bast4.jpg', alt: 'Elenco no palco diante do painel “O Divino está de volta”' } },
 ];
 
 export const testimonials = [

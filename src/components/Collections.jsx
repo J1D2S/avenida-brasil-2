@@ -102,7 +102,7 @@ export function Curiosities() {
       }
     }}>
     <div className="section-heading heading-with-controls" data-reveal>
-      <h2 id="curiosities-title">Curiosidades</h2>
+      <h2 id="curiosities-title">Curiosidades e Bastidores</h2>
       <div className="carousel-controls">
         <button className="icon-button" aria-label="Curiosidade anterior" disabled={edges.start} onClick={() => swiper.current.slidePrev()}><ChevronLeft /></button>
         <button className="icon-button" aria-label="Próxima curiosidade" disabled={edges.end} onClick={() => swiper.current.slideNext()}><ChevronRight /></button>
@@ -154,7 +154,7 @@ function Comparison({ character }) {
 export function BeforeAfter() {
   return <section id="antes-e-depois" className="before-after section-shell" aria-labelledby="comparison-title">
     <div className="section-heading" data-reveal>
-      <h2 id="comparison-title">14 anos depois. <em>O que mudou?</em></h2>
+      <h2 id="comparison-title">15 anos <em>antes e depois dos personagens que marcaram uma geração</em></h2>
       <p>Arraste o controle para comparar as duas épocas.</p>
     </div>
     <div className="comparison-grid">

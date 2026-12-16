@@ -40,6 +40,34 @@ export function Story() {
   </section>;
 }
 
+function NucleusGallery({ images }) {
+  const [index, setIndex] = useState(0);
+  const count = images.length;
+
+  function move(step) {
+    setIndex((current) => (current + step + count) % count);
+  }
+
+  function navigate(event) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.stopPropagation();
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+
+  return <div className="nucleus-image">
+    <Photo photo={images[index]} sizes="(max-width: 820px) 100vw, 45vw" />
+    {count > 1 && <div className="nucleus-photo-controls swiper-no-swiping" role="group" aria-label="Fotos do núcleo" onKeyDown={navigate}>
+      <button type="button" className="icon-button" aria-label="Foto anterior" onClick={() => move(-1)}><ChevronLeft /></button>
+      <span aria-live="polite" aria-atomic="true">
+        {index + 1} / {count}
+        <span className="story-announcement"> — {images[index].alt}</span>
+      </span>
+      <button type="button" className="icon-button" aria-label="Próxima foto" onClick={() => move(1)}><ChevronRight /></button>
+    </div>}
+  </div>;
+}
+
 export function Characters() {
   const swiper = useRef(null);
   const [current, setCurrent] = useState(0);
@@ -52,7 +80,7 @@ export function Characters() {
   return <section id="personagens" className="nuclei section-shell" aria-labelledby="characters-title"
     aria-roledescription="carrossel" onKeyDown={navigate}>
     <div className="section-heading heading-with-controls" data-reveal>
-      <h2 id="characters-title">Os núcleos <em>da novela.</em></h2>
+      <h2 id="characters-title">Os núcleos <em>da novela</em></h2>
       <div className="carousel-controls">
         <button type="button" className="icon-button" aria-label="Núcleo anterior" onClick={() => swiper.current.slidePrev()}><ChevronLeft /></button>
         <span aria-live="polite" aria-atomic="true">
@@ -65,11 +93,9 @@ export function Characters() {
     <Swiper rewind autoHeight spaceBetween={24} onSwiper={(instance) => { swiper.current = instance; }}
       onSlideChange={(instance) => setCurrent(instance.activeIndex)}>
       {nuclei.map((nucleus, index) => (
-        <SwiperSlide key={nucleus.id} aria-hidden={current !== index}>
+        <SwiperSlide key={nucleus.id} inert={current !== index}>
           <article className={'nucleus nucleus-' + nucleus.id}>
-            <div className="nucleus-image">
-              <Photo photo={nucleus.image} sizes="(max-width: 820px) 100vw, 45vw" />
-            </div>
+            <NucleusGallery images={nucleus.images} />
             <div className="nucleus-copy">
               <p className="eyebrow">{nucleus.name}</p>
               <h3>{nucleus.title}</h3>
